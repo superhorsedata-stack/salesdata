@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi" data-default-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1A4FA0">
+<title data-vi="Hướng dẫn nhân viên bán hàng · SalesData" data-en="Sales staff guide · SalesData">Hướng dẫn nhân viên bán hàng · SalesData</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="logo.png" alt="Super Horse">
+  <div class="t">SalesData <small><span class="vi">Hướng dẫn nhân viên bán hàng</span><span class="en">Sales staff guide</span></small></div>
+  <a class="chip" id="backBtn" href="index.html" style="display:none"><span class="vi">← Về ứng dụng</span><span class="en">← Back to app</span></a>
+  <button class="chip" id="langBtn">English</button>
+</div></header>
+<div class="tagline"><span class="vi">Dữ liệu chính xác → Quyết định tốt hơn → Cùng phát triển</span><span class="en">Accurate data → Better decisions → Growing together</span></div>
+
+<div class="wrap">
+<nav class="toc" id="toc"></nav>
+<main>
+  <div class="hero">
+    <span class="role"><span class="vi">Nhân viên bán hàng</span><span class="en">Sales staff</span></span>
+    <h1><span class="vi">Hướng dẫn sử dụng SalesData</span><span class="en">How to use SalesData</span></h1>
+    <p><span class="vi">Ghi nhận mỗi lần giao thùng Super Horse, quản lý nhập – xuất – tồn kho tại DL1 của bạn, xem doanh số, và báo lỗi khi nhập sai.</span>
+       <span class="en">Record every drop-off of Super Horse boxes, look after stock in and out at your DL1, see your own sales, and report a mistake if you entered something wrong.</span></p>
+  </div>
+  <details class="mtoc" id="mtoc"></details>
+
+  <section>
+    <h2 id="why"><span class="vi">Vì sao cần ghi nhận?</span><span class="en">Why we record drop-offs</span></h2>
+    <p class="vi">Mỗi lần giao hàng được <b>ghi nhận chính xác</b> giúp chúng ta biết <b>khách hàng của mình ở đâu</b>. Chúng ta dùng dữ liệu đó để lập kế hoạch tốt hơn, hỗ trợ khách hàng tốt hơn, và cùng nhau phát triển công ty của chúng ta — Super Horse Energy Drink.</p>
+    <p class="en">Every drop-off you <b>record accurately</b> shows us <b>where our customers are</b>. We use that data to plan smarter, support our customers better, and grow our company, Super Horse Energy Drink, together.</p>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Dữ liệu dùng để</span><span class="en">We use the data to</span></th><th></th></tr>
+      <tr><td><b><span class="vi">Tìm thị trường</span><span class="en">Find our markets</span></b></td><td><span class="vi">Biết khu vực nào bán chạy và nơi cần mở rộng.</span><span class="en">See which areas sell most and where to expand.</span></td></tr>
+      <tr><td><b><span class="vi">Kế hoạch hàng & giao hàng</span><span class="en">Plan stock & delivery</span></b></td><td><span class="vi">Đúng số lượng, đúng nơi, đúng lúc.</span><span class="en">The right amount, in the right place, at the right time.</span></td></tr>
+      <tr><td><b><span class="vi">Hỗ trợ nhà phân phối</span><span class="en">Support distributors</span></b></td><td><span class="vi">Hiểu cách hàng đi từ đại lý cấp 1 và giúp họ bán nhiều hơn.</span><span class="en">Understand how product moves on from DL1 and help them sell more.</span></td></tr>
+      <tr><td><b><span class="vi">Marketing đúng chỗ</span><span class="en">Target marketing</span></b></td><td><span class="vi">Quảng bá ở nơi hiệu quả nhất.</span><span class="en">Promote where it has the most impact.</span></td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="start"><span class="n">1</span><span class="vi">Bắt đầu</span><span class="en">Getting started</span></h2>
+    <ol class="steps">
+      <li><b><span class="vi">Mở đường link ứng dụng</span><span class="en">Open the app link</span></b>
+        <span class="vi">Quản lý sẽ gửi cho bạn đường link, tên đăng nhập và mã PIN 4 số. <b>Giữ bí mật mã PIN.</b></span>
+        <span class="en">Your manager sends you the link, your username and a 4-digit PIN. <b>Keep your PIN private.</b></span></li>
+      <li><b><span class="vi">Thêm vào màn hình chính</span><span class="en">Add it to your home screen</span></b>
+        <span class="vi">iPhone (Safari): bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>. Android (Chrome): bấm <b>⋮</b> → <b>Thêm vào màn hình chính</b>. Lần sau chỉ cần chạm vào biểu tượng.</span>
+        <span class="en">iPhone (Safari): tap <b>Share</b> → <b>Add to Home Screen</b>. Android (Chrome): tap <b>⋮</b> → <b>Add to Home screen</b>. Next time, just tap the icon.</span></li>
+      <li><b><span class="vi">Cho phép Vị trí</span><span class="en">Allow Location</span></b>
+        <span class="vi">Khi điện thoại hỏi, chọn <b>Cho phép</b>. Ứng dụng cần vị trí để ghi nơi giao hàng.</span>
+        <span class="en">When the phone asks, choose <b>Allow</b>. The app needs your location to record where the boxes were delivered.</span></li>
+      <li><b><span class="vi">Đăng nhập mỗi sáng</span><span class="en">Log in each morning</span></b>
+        <span class="vi">Nhập tên đăng nhập và mã PIN, bấm <span class="btnlike">Đăng nhập</span>. Phiên đăng nhập hết hạn lúc nửa đêm. Đăng nhập cần có mạng — hãy đăng nhập trước khi đi.</span>
+        <span class="en">Enter your username and PIN and tap <span class="btnlike">Log in</span>. Your login ends at midnight. Logging in needs signal, so do it before you head out.</span></li>
+      <li><b><span class="vi">Đọc lời chào và bấm OK</span><span class="en">Read the welcome message and tap OK</span></b></li>
+    </ol>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Tab</span><span class="en">Tab</span></th><th><span class="vi">Dùng để</span><span class="en">Used for</span></th></tr>
+      <tr><td><b><span class="vi">Ghi nhận</span><span class="en">Record</span></b></td><td><span class="vi">Ghi mỗi lượt giao hàng sau DL1 (mục 2).</span><span class="en">Each drop-off below DL1 (section 2).</span></td></tr>
+      <tr><td><b><span class="vi">Kho DL1</span><span class="en">DL1 stock</span></b></td><td><span class="vi">Nhận hàng, bán tại DL1, trả hàng, hàng hỏng, khuyến mãi, kiểm kê (mục 3).</span><span class="en">Deliveries in, DL1 sales, returns, damaged stock, promotions, stocktakes (section 3).</span></td></tr>
+      <tr><td><b><span class="vi">Doanh số</span><span class="en">My sales</span></b></td><td><span class="vi">Doanh số và các lượt giao của bạn; báo lỗi (mục 4–5).</span><span class="en">Your sales and drop-offs; report a mistake (sections 4–5).</span></td></tr>
+    </table></div>
+    <div class="figs">
+      <figure><img src="guide-img/s1-login.jpg" alt="" loading="lazy"><figcaption><span class="vi">Màn hình đăng nhập</span><span class="en">Login screen</span></figcaption></figure>
+      <figure><img src="guide-img/s2-welcome.jpg" alt="" loading="lazy"><figcaption><span class="vi">Lời chào sau khi đăng nhập</span><span class="en">Welcome message after login</span></figcaption></figure>
+    </div>
+    <p><span class="vi">Nút <b>EN</b> / <b>VI</b> ở góc trên đổi ngôn ngữ. Nút <b>?</b> mở hướng dẫn này.</span><span class="en">The <b>EN</b> / <b>VI</b> button at the top switches language. The <b>?</b> button opens this guide.</span></p>
+  </section>
+
+  <section>
+    <h2 id="record"><span class="n">2</span><span class="vi">Ghi nhận một lượt giao hàng</span><span class="en">Record a drop-off</span></h2>
+    <p class="lead"><span class="vi">Làm ngay tại điểm giao hàng — mỗi điểm giao là một lần ghi nhận.</span><span class="en">Do it at the drop-off point, one entry for each place you deliver to.</span></p>
+    <ol class="steps">
+      <li><b><span class="vi">Chờ GPS chuyển xanh</span><span class="en">Wait for green GPS</span></b>
+        <span class="vi">Màu sắc cho biết <b>độ chính xác của vị trí</b>, không phải tín hiệu điện thoại.</span>
+        <span class="en">The colour shows <b>how accurate your location is</b>, not your phone signal.</span>
+        <div class="tbl"><table>
+          <tr><td><span class="dot g"></span><b><span class="vi">Xanh</span><span class="en">Green</span></b> ±20 m</td><td><span class="vi">Gửi được ngay.</span><span class="en">You can submit now.</span></td></tr>
+          <tr><td><span class="dot o"></span><b><span class="vi">Cam</span><span class="en">Orange</span></b> ±21–50 m</td><td><span class="vi">Gửi được sau 20 giây chờ (hoặc chờ chuyển xanh).</span><span class="en">You can submit after waiting 20 seconds (or wait for green).</span></td></tr>
+          <tr><td><span class="dot r"></span><b><span class="vi">Đỏ</span><span class="en">Red</span></b> &gt;50 m</td><td><span class="vi">Chưa gửi được. Ra chỗ thoáng.</span><span class="en">Cannot submit yet. Move to an open spot.</span></td></tr>
+        </table></div></li>
+      <li><b><span class="vi">Chọn sản phẩm (và DL1 nếu được hỏi)</span><span class="en">Choose the product (and DL1 if asked)</span></b>
+        <span class="vi">Mặc định là <b>Super Horse Energy Drink</b>; chạm <b>Super Horse Pink</b> nếu giao Pink. Nếu bạn phụ trách nhiều DL1, chọn DL1 mà hàng được lấy ra — số thùng sẽ được trừ khỏi kho DL1 đó.</span>
+        <span class="en">The default is <b>Super Horse Energy Drink</b>; tap <b>Super Horse Pink</b> for Pink. If you cover more than one DL1, choose the DL1 the boxes came from; they come off that DL1's stock.</span></li>
+      <li><b><span class="vi">Nhập số thùng</span><span class="en">Enter the number of boxes</span></b>
+        <span class="vi">Từ 1 đến 2.400 thùng. Trên 500 thùng, ứng dụng hỏi lại để tránh gõ nhầm.</span>
+        <span class="en">From 1 to 2,400 boxes. Above 500, the app asks you to double-check to catch typos.</span></li>
+      <li><b><span class="vi">Bấm Xác nhận</span><span class="en">Tap Confirm</span></b> <span class="vi"><span class="btnlike">Xác nhận</span> sáng lên khi GPS và số thùng hợp lệ.</span><span class="en"><span class="btnlike">Confirm</span> turns on when the GPS and box count are OK.</span></li>
+      <li><b><span class="vi">Kiểm tra lại rồi bấm Gửi</span><span class="en">Check, then tap Submit</span></b>
+        <span class="vi">Màn hình <b>Kiểm tra lại</b> hiện số thùng, thời gian và vị trí. Bấm <span class="btnlike g2">Gửi</span>, hoặc <span class="btnlike w">Quay lại sửa</span> nếu cần sửa.</span>
+        <span class="en">The <b>Check again</b> screen shows boxes, time and location. Tap <span class="btnlike g2">Submit</span>, or <span class="btnlike w">Go back and edit</span> to change it.</span></li>
+      <li><b><span class="vi">Chờ màn hình "Đang gửi…"</span><span class="en">Wait for "Sending…"</span></b>
+        <span class="vi">Màn hình xanh hiện ngay khi bạn bấm Gửi. <b>Không cần bấm lại.</b></span>
+        <span class="en">A blue screen appears as soon as you tap Submit. <b>No need to tap again.</b></span></li>
+      <li><b><span class="vi">Xem kết quả</span><span class="en">See the result</span></b>
+        <span class="vi">✓ <b>Gửi thành công</b> — đã lưu. ⏳ <b>Đã lưu trên máy</b> — chưa có mạng, sẽ tự gửi sau. Bấm <span class="btnlike">Ghi nhận mới</span> cho điểm giao tiếp theo.</span>
+        <span class="en">✓ <b>Sent successfully</b>: saved. ⏳ <b>Saved on phone</b>: no signal, it will send automatically later. Tap <span class="btnlike">New entry</span> for your next drop-off.</span></li>
+    </ol>
+    <div class="figs">
+      <figure><img src="guide-img/v4-s-entry.jpg" alt="" loading="lazy"><figcaption><span class="vi">GPS xanh, chọn sản phẩm, nhập số thùng</span><span class="en">Green GPS, product chosen, boxes entered</span></figcaption></figure>
+      <figure><img src="guide-img/s3b-gps-orange.jpg" alt="" loading="lazy"><figcaption><span class="vi">GPS cam — chờ 20 giây</span><span class="en">Orange GPS: wait 20 seconds</span></figcaption></figure>
+      <figure><img src="guide-img/s5-review.jpg" alt="" loading="lazy"><figcaption><span class="vi">Kiểm tra lại trước khi gửi</span><span class="en">Check before sending</span></figcaption></figure>
+      <figure><img src="guide-img/s6-sending.jpg" alt="" loading="lazy"><figcaption><span class="vi">Đang gửi — không cần bấm lại</span><span class="en">Sending: no need to tap again</span></figcaption></figure>
+      <figure><img src="guide-img/s7-done.jpg" alt="" loading="lazy"><figcaption><span class="vi">Gửi thành công</span><span class="en">Sent successfully</span></figcaption></figure>
+    </div>
+    <p class="tip"><span class="vi">Để GPS tốt hơn: đứng ngoài trời, tránh mái che và nhà cao tầng, chờ vài giây.</span><span class="en">For better GPS: stand outdoors, away from roofs and tall buildings, and wait a few seconds.</span></p>
+  </section>
+
+  <section>
+    <h2 id="stock"><span class="n">3</span><span class="vi">Kho DL1: nhập – xuất – tồn</span><span class="en">DL1 stock: in, out and balance</span></h2>
+    <p><span class="vi">Bạn chịu trách nhiệm ghi <b>mọi thùng vào và ra</b> tại kho DL1 của mình. Tồn kho được <b>tính tự động</b> từ các lần ghi này — không ai nhập tay số tồn. Mọi lần ghi đều có thời gian và GPS.</span>
+       <span class="en">You are responsible for logging <b>every box in and out</b> of your DL1 warehouse. The stock balance is <b>calculated automatically</b> from these entries; nobody types it in. Every entry has a time and GPS.</span></p>
+    <div class="figs">
+      <figure><img src="guide-img/v4-s-stock.jpg" alt="" loading="lazy"><figcaption><span class="vi">Tab Kho DL1</span><span class="en">DL1 stock tab</span></figcaption></figure>
+      <figure><img src="guide-img/v4-s-actions.jpg" alt="" loading="lazy"><figcaption><span class="vi">Các nút ghi nhập/xuất</span><span class="en">The in/out buttons</span></figcaption></figure>
+    </div>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Phần trên màn hình</span><span class="en">On screen</span></th><th></th></tr>
+      <tr><td><b><span class="vi">Tồn kho</span><span class="en">Stock tiles</span></b></td><td><span class="vi">Số thùng hiện có cho từng sản phẩm. "Chờ duyệt" = thùng hỏng/khuyến mãi/chênh lệch kiểm kê đang chờ quản lý. Số đỏ = tồn âm → hãy kiểm kê.</span><span class="en">Boxes on hand per product. "Pending" = damaged, promotion or count differences waiting for the manager. Red = below zero, so do a stocktake.</span></td></tr>
+      <tr><td><b><span class="vi">Hàng đang về</span><span class="en">Deliveries on the way</span></b></td><td><span class="vi">Phiếu xuất HQ đã gửi tới DL1 của bạn, chờ bạn xác nhận.</span><span class="en">Dispatches HQ has sent to your DL1, waiting for you to confirm.</span></td></tr>
+      <tr><td><b><span class="vi">Nhập xuất gần đây</span><span class="en">Recent movements</span></b></td><td><span class="vi">Mọi lần ghi của cả nhóm tại DL1 này — cả nhóm thấy cùng một số tồn.</span><span class="en">Every entry by your whole DL1 team, so everyone sees the same balance.</span></td></tr>
+    </table></div>
+    <p class="tip"><span class="vi">Nếu bạn phụ trách nhiều DL1, chọn DL1 ở ô trên cùng. Nếu không thấy DL1 nào, bạn chưa được phân công — liên hệ admin.</span><span class="en">If you cover several DL1s, pick one in the box at the top. If no DL1 shows, you haven't been assigned yet; contact the admin.</span></p>
+
+    <h3><span class="vi">Các loại nhập / xuất</span><span class="en">Types of movement</span></h3>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Nút</span><span class="en">Button</span></th><th><span class="vi">Khi nào</span><span class="en">When</span></th><th><span class="vi">Quản lý duyệt?</span><span class="en">Approval?</span></th></tr>
+      <tr><td>🚚 <b><span class="vi">Nhận hàng</span><span class="en">Receive</span></b></td><td><span class="vi">Xe hàng HQ tới kho DL1</span><span class="en">An HQ delivery arrives at the warehouse</span></td><td><span class="vi">Không</span><span class="en">No</span></td></tr>
+      <tr><td>🛒 <b><span class="vi">Bán tại DL1</span><span class="en">Sold at DL1</span></b></td><td><span class="vi">Mỗi lần DL1 bán hàng (khách lẻ, xe của DL1…)</span><span class="en">Each time the DL1 sells (walk-ins, DL1 truck…)</span></td><td><span class="vi">Không</span><span class="en">No</span></td></tr>
+      <tr><td>↩️ <b><span class="vi">Trả về công ty</span><span class="en">Return to HQ</span></b></td><td><span class="vi">Thùng gửi trả về công ty (cần lý do)</span><span class="en">Boxes sent back to head office (reason needed)</span></td><td><span class="vi">Không</span><span class="en">No</span></td></tr>
+      <tr><td>⚠️ <b><span class="vi">Hàng hỏng / hết hạn</span><span class="en">Damaged / expired</span></b></td><td><span class="vi">Thùng không bán được (cần lý do)</span><span class="en">Boxes that can't be sold (reason needed)</span></td><td>✅ <span class="vi">Có</span><span class="en">Yes</span></td></tr>
+      <tr><td>🎁 <b><span class="vi">Hàng khuyến mãi</span><span class="en">Free promotion</span></b></td><td><span class="vi">Thùng tặng cho chương trình (cần lý do)</span><span class="en">Boxes given away for a promotion (reason needed)</span></td><td>✅ <span class="vi">Có</span><span class="en">Yes</span></td></tr>
+      <tr><td>📦 <b><span class="vi">Giao sau DL1</span><span class="en">Drop-off</span></b></td><td><span class="vi">Ghi ở tab Ghi nhận (mục 2) — tự động trừ kho</span><span class="en">Logged in the Record tab (section 2); comes off stock automatically</span></td><td><span class="vi">Không</span><span class="en">No</span></td></tr>
+    </table></div>
+    <p><span class="vi">Mục cần duyệt chỉ trừ vào kho <b>sau khi</b> quản lý duyệt. Nếu bị từ chối, lý do hiện ngay trong danh sách.</span><span class="en">Items needing approval only come off stock <b>after</b> the manager approves. If rejected, the reason shows in the list.</span></p>
+
+    <h3><span class="vi">Nhận hàng từ công ty</span><span class="en">Receiving a delivery from HQ</span></h3>
+    <ol class="steps">
+      <li><b><span class="vi">Đếm số thùng thực nhận</span><span class="en">Count what actually arrived</span></b></li>
+      <li><b><span class="vi">Bấm "Nhận hàng" trên phiếu đang về</span><span class="en">Tap "Receive" on the delivery</span></b><span class="vi">Số thùng của phiếu đã được điền sẵn.</span><span class="en">The delivery note's quantity is already filled in.</span></li>
+      <li><b><span class="vi">Sửa số nếu khác</span><span class="en">Change it if different</span></b><span class="vi">Nếu nhận thiếu/dư hoặc hàng móp, nhập số thực nhận và <b>bắt buộc</b> ghi chú lý do.</span><span class="en">If short, over or damaged, enter what you actually received; a note is <b>required</b>.</span></li>
+      <li><b><span class="vi">Bấm Gửi</span><span class="en">Tap Submit</span></b><span class="vi">Hàng được cộng vào kho ngay; HQ thấy trạng thái "Đã nhận" hoặc "Nhận thiếu".</span><span class="en">The boxes are added to stock at once; HQ sees "Received" or "Received short".</span></li>
+    </ol>
+    <div class="figs">
+      <figure><img src="guide-img/v4-s-receive.jpg" alt="" loading="lazy"><figcaption><span class="vi">Nhận thiếu — cần ghi chú</span><span class="en">Received short: note required</span></figcaption></figure>
+      <figure><img src="guide-img/v4-s-sale.jpg" alt="" loading="lazy"><figcaption><span class="vi">Bán tại DL1 — nhập ngay khi bán</span><span class="en">Sold at DL1: enter it as you sell</span></figcaption></figure>
+    </div>
+    <p class="tip"><span class="vi"><b>Bán tại DL1:</b> ghi ngay mỗi lần bán — không cần ghi chép riêng. Chỉ mất khoảng 5 giây: bấm nút, nhập số thùng, Gửi.</span><span class="en"><b>Sold at DL1:</b> log it each time you sell; no separate notes needed. About 5 seconds: tap, enter boxes, Submit.</span></p>
+
+    <h3><span class="vi">Kiểm kê (đếm kho)</span><span class="en">Stocktake (counting the warehouse)</span></h3>
+    <p><span class="vi">Kiểm kê được làm <b>bất kỳ ngày nào</b>, và <b>bắt buộc cuối mỗi tháng</b>. Đây là kiểm kê "mù": bạn nhập số đếm được <b>trước</b>, rồi ứng dụng mới cho thấy số của hệ thống.</span>
+       <span class="en">You can do a stocktake <b>any day</b>, and it is <b>required at the end of every month</b>. It's a "blind" count: you enter what you counted <b>first</b>, and only then does the app show the system figure.</span></p>
+    <ol class="steps">
+      <li><b><span class="vi">Đếm toàn bộ thùng trong kho</span><span class="en">Count every box in the warehouse</span></b><span class="vi">Đếm riêng Super Horse và Super Horse Pink (nhập 0 nếu không có).</span><span class="en">Count Super Horse and Super Horse Pink separately (enter 0 if none).</span></li>
+      <li><b><span class="vi">Bấm Kiểm kê, nhập số đếm, Gửi</span><span class="en">Tap Stocktake, enter your counts, Send</span></b><span class="vi">Cần có mạng.</span><span class="en">Needs signal.</span></li>
+      <li><b><span class="vi">Xem kết quả</span><span class="en">See the result</span></b><span class="vi">✓ <b>Khớp</b>: xong. <b>Có chênh lệch</b>: yêu cầu điều chỉnh được gửi quản lý. Hãy ghi lý do, hoặc bấm <b>Đếm lại</b> nếu bạn nghĩ đã đếm sai.</span><span class="en">✓ <b>Matches</b>: done. <b>Difference</b>: an adjustment goes to the manager. Give a reason, or tap <b>Count again</b> if you think you miscounted.</span></li>
+    </ol>
+    <div class="figs">
+      <figure><img src="guide-img/v4-s-count1.jpg" alt="" loading="lazy"><figcaption><span class="vi">Nhập số đếm được</span><span class="en">Enter what you counted</span></figcaption></figure>
+      <figure><img src="guide-img/v4-s-count2.jpg" alt="" loading="lazy"><figcaption><span class="vi">Có chênh lệch — ghi lý do hoặc đếm lại</span><span class="en">Difference: give a reason or count again</span></figcaption></figure>
+    </div>
+
+    <div class="tbl"><table>
+      <tr><th colspan="2"><span class="vi">Lần đếm mới nhất được tính</span><span class="en">The newest count wins</span></th></tr>
+      <tr><td><b><span class="vi">Lần đếm trước chưa được duyệt</span><span class="en">An earlier count not yet approved</span></b></td><td><span class="vi">Bị thay bằng lần đếm mới — chênh lệch không bị tính hai lần.</span><span class="en">Replaced by the new count, so a difference is never counted twice.</span></td></tr>
+      <tr><td><b><span class="vi">Kiểm kê cuối tháng đang chờ duyệt</span><span class="en">A month-end count waiting for approval</span></b></td><td><span class="vi">Không kiểm kê thường được — dùng <b>Đếm lại</b> ở khung cuối tháng, hoặc chờ quản lý duyệt.</span><span class="en">No normal stocktake until it's approved; use <b>Count again</b> on the month-end box instead.</span></td></tr>
+      <tr><td><b><span class="vi">Kiểm kê thường (ngày 3/12…)</span><span class="en">A normal stocktake (e.g. 3 Dec)</span></b></td><td><span class="vi">Chỉ sửa tồn kho từ ngày đó — <b>không</b> thay đổi số cuối tháng trước.</span><span class="en">Only corrects stock from that day on; it does <b>not</b> change last month's closing figure.</span></td></tr>
+    </table></div>
+    <h3><span class="vi">Kiểm kê cuối tháng (bắt buộc)</span><span class="en">Month-end stocktake (required)</span></h3>
+    <p><span class="vi">Từ ngày <b>28</b>, một khung màu cam hiện trên tab Kho DL1. Hoàn thành <b>trước hết ngày 5</b> tháng sau. Nếu bạn đếm vào ngày 1–5, số liệu vẫn được tính cho ngày cuối tháng — thời gian và GPS thực tế vẫn được ghi lại.</span>
+       <span class="en">From the <b>28th</b>, an orange box appears on the DL1 stock tab. Finish it <b>by the end of the 5th</b> of the next month. If you count on the 1st–5th, it still counts for the last day of the month, and the real time and GPS are still recorded.</span></p>
+    <div class="figs"><figure><img src="guide-img/v4-s-eom.jpg" alt="" loading="lazy"><figcaption><span class="vi">Nhắc kiểm kê cuối tháng</span><span class="en">Month-end reminder</span></figcaption></figure></div>
+    <div class="flow">
+      <div class="b"><b><span class="vi">Bạn kiểm kê</span><span class="en">You count</span></b><span class="vi">Trước hết ngày 5</span><span class="en">By the 5th</span></div><div class="a">→</div>
+      <div class="b"><b><span class="vi">Quản lý duyệt</span><span class="en">Manager approves</span></b><span class="vi">Các chênh lệch (nếu có)</span><span class="en">Any differences</span></div><div class="a">→</div>
+      <div class="b"><b><span class="vi">Chốt tháng</span><span class="en">Month closed</span></b><span class="vi">Số liệu tháng bị khóa</span><span class="en">The month's figures are locked</span></div>
+    </div>
+    <h3><span class="vi">Đếm lại kiểm kê cuối tháng</span><span class="en">Recounting the month-end stocktake</span></h3>
+    <p><span class="vi">Sau khi gửi, khung xanh trên tab Kho DL1 hiện số đếm, số hệ thống và chênh lệch. Cho đến khi quản lý duyệt, <b>bạn hoặc đồng nghiệp cùng DL1</b> có thể bấm <b>↺ Đếm lại</b> — kể cả khi số đã khớp. Lần đếm cũ bị hủy và màn hình kiểm kê mở lại.</span>
+       <span class="en">After sending, the green box on the DL1 stock tab shows counted, system and difference. Until the manager approves it, <b>you or a teammate at the same DL1</b> can tap <b>↺ Count again</b>, even if it matched. The old count is cancelled and the count screen opens again.</span></p>
+    <div class="figs"><figure><img src="guide-img/v404-s-recount.jpg" alt="" loading="lazy"><figcaption><span class="vi">Chờ quản lý — vẫn đếm lại được</span><span class="en">Waiting for the manager — can still recount</span></figcaption></figure></div>
+    <div class="tbl"><table>
+      <tr><td><b><span class="vi">Quản lý từ chối</span><span class="en">Manager rejects</span></b></td><td><span class="vi">Khung cam hiện lại — hãy kiểm kê cuối tháng lại.</span><span class="en">The orange box comes back; do the month-end count again.</span></td></tr>
+      <tr><td><b><span class="vi">Quá ngày 5</span><span class="en">After the 5th</span></b></td><td><span class="vi">Khung chuyển màu đỏ "quá hạn" — vẫn kiểm kê được, nhưng bị đánh dấu nhập muộn.</span><span class="en">The box turns red ("overdue"); you can still count, but it's flagged as late.</span></td></tr>
+      <tr><td><b><span class="vi">Admin mở lại tháng</span><span class="en">Admin reopens the month</span></b></td><td><span class="vi">Khung cam hiện lại bất kỳ ngày nào — kiểm kê lại; số liệu vẫn tính cho ngày cuối tháng đó.</span><span class="en">The orange box comes back on any day; count again, and it still counts for that month's last day.</span></td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="mine"><span class="n">4</span><span class="vi">Xem doanh số của tôi</span><span class="en">See my sales</span></h2>
+    <p><span class="vi">Chạm tab <b>Doanh số</b>. Đây là màn hình <b>chỉ xem</b> — bạn không thể sửa dữ liệu ở đây.</span>
+       <span class="en">Tap the <b>My sales</b> tab. This screen is <b>view only</b>; you can't change data here.</span></p>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Mục</span><span class="en">Item</span></th><th><span class="vi">Ý nghĩa</span><span class="en">What it shows</span></th></tr>
+      <tr><td><b><span class="vi">Hôm nay</span><span class="en">Today</span></b></td><td><span class="vi">Tổng số thùng và số lượt giao hôm nay.</span><span class="en">Total boxes and drop-offs today.</span></td></tr>
+      <tr><td><b><span class="vi">Tháng này</span><span class="en">This month</span></b></td><td><span class="vi">Tổng tháng, và so với cùng kỳ tháng trước (▲ tăng / ▼ giảm).</span><span class="en">Month total, compared with the same point last month (▲ up / ▼ down).</span></td></tr>
+      <tr><td><b><span class="vi">Số thùng mỗi ngày</span><span class="en">Boxes per day</span></b></td><td><span class="vi">Biểu đồ cột của tháng này. Cột vàng = hôm nay.</span><span class="en">Bar chart for this month. Gold bar = today.</span></td></tr>
+      <tr><td><b><span class="vi">Ngày làm việc · TB / lượt · Ngày tốt nhất</span><span class="en">Active days · Avg / drop · Best day</span></b></td><td><span class="vi">Số ngày có giao hàng, trung bình thùng mỗi lượt, ngày nhiều nhất.</span><span class="en">Days with deliveries, average boxes per drop-off, and your biggest day.</span></td></tr>
+      <tr><td><b><span class="vi">Các lượt giao của tôi</span><span class="en">My drop-offs</span></b></td><td><span class="vi">Từng lượt giao theo ngày, mới nhất trước, kèm trạng thái.</span><span class="en">Each drop-off by day, newest first, with its status.</span></td></tr>
+    </table></div>
+    <div class="figs">
+      <figure><img src="guide-img/s8-mine.jpg" alt="" loading="lazy"><figcaption><span class="vi">Doanh số của tôi</span><span class="en">My sales</span></figcaption></figure>
+      <figure><img src="guide-img/s9-entries.jpg" alt="" loading="lazy"><figcaption><span class="vi">Danh sách lượt giao</span><span class="en">List of drop-offs</span></figcaption></figure>
+    </div>
+    <h3><span class="vi">Trạng thái</span><span class="en">Statuses</span></h3>
+    <div class="tbl"><table>
+      <tr><td><span class="pill p-q"><span class="vi">Chưa gửi (chờ mạng)</span><span class="en">Not sent yet</span></span></td><td><span class="vi">Đang lưu trên điện thoại, sẽ tự gửi khi có mạng.</span><span class="en">Saved on your phone; sends automatically when you have signal.</span></td></tr>
+      <tr><td><span class="pill p-pend">✏️ <span class="vi">Chờ duyệt</span><span class="en">Pending review</span></span></td><td><span class="vi">Bạn đã báo lỗi, quản lý dữ liệu chưa xử lý.</span><span class="en">You reported a mistake; a data manager hasn't reviewed it yet.</span></td></tr>
+      <tr><td><span class="pill p-am"><span class="vi">Đã sửa</span><span class="en">Amended</span></span></td><td><span class="vi">Đã duyệt. Hiện số gốc → số mới.</span><span class="en">Approved. Shows original → new number.</span></td></tr>
+      <tr><td><span class="pill p-void"><span class="vi">Đã hủy</span><span class="en">Voided</span></span></td><td><span class="vi">Mục bị trùng/sai đã được hủy — không tính vào doanh số.</span><span class="en">Duplicate or wrong entry was voided and no longer counts.</span></td></tr>
+      <tr><td><span class="pill p-rej"><span class="vi">Bị từ chối</span><span class="en">Rejected</span></span></td><td><span class="vi">Quản lý không đồng ý. Lý do hiện ngay bên cạnh.</span><span class="en">The manager didn't agree. The reason is shown next to it.</span></td></tr>
+    </table></div>
+    <p><span class="vi">Số trên tab (ví dụ <span class="pill p-pend">1</span>) là số yêu cầu đang chờ duyệt. Bấm <span class="btnlike w">Làm mới</span> để cập nhật.</span>
+       <span class="en">The number on the tab (e.g. <span class="pill p-pend">1</span>) is how many of your requests are waiting. Tap <span class="btnlike w">Refresh</span> to update.</span></p>
+  </section>
+
+  <section>
+    <h2 id="report"><span class="n">5</span><span class="vi">Báo lỗi khi nhập sai</span><span class="en">Report a mistake</span></h2>
+    <p><span class="vi">Bạn không thể tự sửa dữ liệu. Nếu nhập sai, hãy <b>báo lỗi</b> để quản lý dữ liệu kiểm tra. <b>Đừng gửi thêm một lượt mới để "sửa"</b> — sẽ thành trùng.</span>
+       <span class="en">You can't edit data yourself. If you entered something wrong, <b>report it</b> so a data manager can check. <b>Don't submit a second entry to "fix" it</b>: that creates a duplicate.</span></p>
+    <ol class="steps">
+      <li><b><span class="vi">Mở tab Doanh số</span><span class="en">Open My sales</span></b><span class="vi">Tìm lượt giao bị sai.</span><span class="en">Find the wrong entry.</span></li>
+      <li><b><span class="vi">Bấm ⚠️ Báo lỗi</span><span class="en">Tap ⚠️ Report</span></b></li>
+      <li><b><span class="vi">Chọn loại lỗi</span><span class="en">Choose what's wrong</span></b>
+        <span class="vi"><b>Sai số thùng</b> (nhập số đúng) · <b>Mục bị trùng</b> (nhập 2 lần) · <b>Không phải lượt giao của tôi</b>. Thêm ghi chú nếu cần.</span>
+        <span class="en"><b>Wrong number of boxes</b> (type the correct number) · <b>Duplicate</b> (entered twice) · <b>Not my drop-off</b>. Add a note if useful.</span></li>
+      <li><b><span class="vi">Bấm Gửi yêu cầu</span><span class="en">Tap Send request</span></b><span class="vi">Cần có mạng. Trạng thái chuyển thành <span class="pill p-pend">✏️ Chờ duyệt</span>.</span><span class="en">Needs signal. The status changes to <span class="pill p-pend">✏️ Pending review</span>.</span></li>
+      <li><b><span class="vi">Chờ kết quả</span><span class="en">Wait for the result</span></b><span class="vi">Mở lại tab để xem: Đã sửa, Đã hủy, hoặc Bị từ chối (kèm lý do).</span><span class="en">Check the tab again later: Amended, Voided, or Rejected (with a reason).</span></li>
+    </ol>
+    <div class="figs"><figure><img src="guide-img/s10-report.jpg" alt="" loading="lazy"><figcaption><span class="vi">Báo lỗi lượt giao</span><span class="en">Report a mistake</span></figcaption></figure></div>
+    <div class="flow">
+      <div class="b"><b><span class="vi">Bạn báo lỗi</span><span class="en">You report</span></b><span class="vi">Chọn lỗi, gửi yêu cầu</span><span class="en">Choose the mistake, send</span></div><div class="a">→</div>
+      <div class="b"><b><span class="vi">Chờ duyệt</span><span class="en">Pending</span></b><span class="vi">Quản lý dữ liệu kiểm tra</span><span class="en">A data manager checks it</span></div><div class="a">→</div>
+      <div class="b"><b><span class="vi">Kết quả</span><span class="en">Result</span></b><span class="vi">Đã sửa / Đã hủy / Bị từ chối</span><span class="en">Amended / Voided / Rejected</span></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Quy tắc</span><span class="en">Rule</span></th><th></th></tr>
+      <tr><td><b><span class="vi">Thời hạn</span><span class="en">Time limit</span></b></td><td><span class="vi">Báo lỗi được cho các lượt trong tháng này. Lượt của tháng trước: đến hết ngày 3 tháng này.</span><span class="en">You can report entries from this month. Last month's entries: until the 3rd of this month.</span></td></tr>
+      <tr><td><b><span class="vi">Mỗi lần một yêu cầu</span><span class="en">One at a time</span></b></td><td><span class="vi">Một lượt giao chỉ có một yêu cầu đang chờ.</span><span class="en">Each entry can only have one request waiting.</span></td></tr>
+      <tr><td><b><span class="vi">Đổi ý?</span><span class="en">Changed your mind?</span></b></td><td><span class="vi">Bấm <span class="btnlike w">Hủy yêu cầu</span> khi yêu cầu còn đang chờ.</span><span class="en">Tap <span class="btnlike w">Cancel request</span> while it's still pending.</span></td></tr>
+      <tr><td><b><span class="vi">Mục kho khác</span><span class="en">Other stock entries</span></b></td><td><span class="vi">Báo lỗi chỉ dùng cho lượt giao. Nếu ghi sai "Bán tại DL1", nhận hàng hoặc trả hàng: làm <b>Kiểm kê</b> — chênh lệch sẽ được quản lý duyệt và số tồn được sửa đúng.</span><span class="en">Report is for drop-offs only. If you logged a wrong DL1 sale, receipt or return, do a <b>Stocktake</b>; the manager approves the difference and the balance is corrected.</span></td></tr>
+      <tr><td><b><span class="vi">Dữ liệu gốc</span><span class="en">The original</span></b></td><td><span class="vi">Không bao giờ bị xóa. Mọi thay đổi đều được ghi lại.</span><span class="en">Is never deleted. Every change is logged.</span></td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="faq"><span class="vi">Câu hỏi thường gặp</span><span class="en">FAQ</span></h2>
+    <div class="faqtools"><button data-faq="open"><span class="vi">Mở tất cả</span><span class="en">Open all</span></button><button data-faq="close"><span class="vi">Đóng tất cả</span><span class="en">Close all</span></button></div>
+
+    <details class="q"><summary><span class="vi">Tôi muốn thay đổi dữ liệu đã gửi thì làm thế nào?</span><span class="en">How do I change data I've already sent?</span></summary><div class="a">
+      <span class="vi">Bạn không thể tự sửa dữ liệu. Với <b>lượt giao</b>: vào tab <b>Doanh số</b>, tìm lượt giao cần sửa và bấm <b>⚠️ Báo lỗi</b>: chọn sai số thùng (nhập số đúng), mục bị trùng, hoặc không phải lượt giao của tôi. Quản lý dữ liệu sẽ kiểm tra và duyệt; bạn xem kết quả ngay trong tab đó (xem mục 4). Với <b>mục kho khác</b> (bán tại DL1, nhận hàng, trả hàng): làm Kiểm kê để sửa số tồn. Dữ liệu gốc luôn được giữ lại và mọi thay đổi đều được ghi nhật ký.</span>
+      <span class="en">You can't edit data yourself. For a <b>drop-off</b>: open <b>My sales</b>, find the entry and tap <b>⚠️ Report</b>: choose wrong number of boxes (type the correct number), duplicate, or not my drop-off. A data manager checks and approves it, and you see the result in the same tab (see section 4). For <b>other stock entries</b> (DL1 sale, receipt, return): do a Stocktake to correct the balance. The original is always kept and every change is logged.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Thông tin bán hàng được lưu ở đâu?</span><span class="en">Where is the sales information stored?</span></summary><div class="a">
+      <span class="vi">Trên hệ thống Google Sheets của công ty (cả lượt giao và nhập/xuất kho), kèm một bản sao lưu riêng để kiểm toán. Chỉ admin truy cập trực tiếp được; quản lý dữ liệu làm việc qua trang quản lý; nhân viên chỉ xem dữ liệu của chính mình trong ứng dụng. Khi không có mạng, lượt giao được lưu tạm trên điện thoại (⏳) cho đến khi gửi được.</span>
+      <span class="en">In the company's Google Sheets (drop-offs and stock movements alike), with a separate backup copy for audit. Only the admin has direct access; data managers work through the manager page; staff see only their own data in the app. Without signal, a drop-off waits on your phone (⏳) until it can be sent.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Xem tồn kho của DL1 ở đâu?</span><span class="en">Where do I see my DL1's stock?</span></summary><div class="a">
+      <span class="vi">Tab <b>Kho DL1</b> hiện số tồn hiện tại của từng sản phẩm, hàng đang về, và mọi lần nhập/xuất của cả nhóm. Quản lý xem được tồn kho và doanh số của tất cả DL1.</span>
+      <span class="en">The <b>DL1 stock</b> tab shows current stock per product, deliveries on the way and every in/out by your team. Managers see stock and sales for all DL1s.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Trong kho GPS yếu (màu đỏ) — có ghi được không?</span><span class="en">Weak (red) GPS inside the warehouse — can I still log stock?</span></summary><div class="a">
+      <span class="vi">Có. Với nhập/xuất kho, GPS xanh hoặc cam gửi được ngay; GPS đỏ gửi được sau 60 giây và được đánh dấu "GPS yếu". Nếu được, hãy đứng gần cửa kho. (Lượt giao vẫn cần GPS xanh/cam như trước.)</span>
+      <span class="en">Yes. For stock entries, green or orange GPS sends straight away; red GPS can send after 60 seconds and is flagged "weak GPS". Stand near the warehouse door if you can. (Drop-offs still need green/orange GPS.)</span></div></details>
+
+    <details class="q"><summary><span class="vi">Xe hàng tới nhưng không thấy phiếu trong "Hàng đang về"?</span><span class="en">A delivery arrived but isn't under "Deliveries on the way"?</span></summary><div class="a">
+      <span class="vi">Bấm <b>Làm mới</b>. Nếu vẫn không có, HQ chưa nhập phiếu xuất — gọi phòng kinh doanh HQ nhập phiếu, rồi xác nhận nhận hàng. Không ghi hàng nhận bằng cách khác.</span>
+      <span class="en">Tap <b>Refresh</b>. If it's still missing, HQ hasn't entered the dispatch; call the HQ sales office to enter it, then confirm the receipt. Don't record the delivery any other way.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tồn kho hiện số âm (màu đỏ)?</span><span class="en">Stock shows a negative (red) number?</span></summary><div class="a">
+      <span class="vi">Có thể thiếu một lần nhận hàng hoặc ghi xuất quá số. Ứng dụng vẫn cho ghi tiếp, nhưng hãy <b>kiểm kê</b> sớm để sửa số tồn.</span>
+      <span class="en">A receipt may be missing or too much was logged out. The app still lets you continue, but do a <b>stocktake</b> soon to correct the balance.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tôi ghi sai số "Bán tại DL1" / nhận hàng. Sửa thế nào?</span><span class="en">I logged the wrong DL1 sale / receipt quantity. How do I fix it?</span></summary><div class="a">
+      <span class="vi">Làm một lần <b>Kiểm kê</b>. Chênh lệch giữa số đếm và hệ thống sẽ được gửi quản lý duyệt; ghi lý do "ghi sai số bán lúc …". Không ghi thêm một mục ngược lại.</span>
+      <span class="en">Do a <b>Stocktake</b>. The difference between your count and the system goes to the manager for approval; give the reason, e.g. "wrong DL1 sale quantity at …". Don't add an opposite entry.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Quên kiểm kê cuối tháng?</span><span class="en">Forgot the month-end stocktake?</span></summary><div class="a">
+      <span class="vi">Hạn chót là hết ngày 5. Sau đó khung kiểm kê chuyển màu đỏ và DL1 của bạn hiện "quá hạn" trên trang quản lý. Hãy kiểm kê ngay — vẫn làm được, nhưng bị đánh dấu nhập muộn.</span>
+      <span class="en">The deadline is the end of the 5th. After that the box turns red and your DL1 shows as overdue on the manager page. Count straight away: it still works, but it's flagged as late.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Không có mạng ở kho thì sao?</span><span class="en">No signal at the warehouse?</span></summary><div class="a">
+      <span class="vi">Nhận hàng, bán tại DL1, trả hàng, hàng hỏng và khuyến mãi được lưu trên máy (⏳) và tự gửi khi có mạng. <b>Kiểm kê cần có mạng</b> vì phải so sánh ngay với hệ thống.</span>
+      <span class="en">Receipts, DL1 sales, returns, damaged and promotion entries are saved on the phone (⏳) and send automatically later. <b>A stocktake needs signal</b>, because it compares with the system straight away.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Ứng dụng có làm hao pin không?</span><span class="en">Does the app drain my battery?</span></summary><div class="a">
+      <span class="vi">Không. GPS chỉ hoạt động khi màn hình nhập liệu đang mở, và tự tắt khi bạn khóa máy hoặc chuyển ứng dụng. Ứng dụng không theo dõi bạn khi chạy nền.</span>
+      <span class="en">No. GPS only runs while the entry screen is open, and it stops when you lock the phone or switch apps. The app never tracks you in the background.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tôi có bị theo dõi vị trí không?</span><span class="en">Am I being tracked?</span></summary><div class="a">
+      <span class="vi">Không. Vị trí chỉ được ghi lại đúng lúc bạn bấm Gửi, để biết hàng được giao ở đâu.</span>
+      <span class="en">No. Your location is recorded only at the moment you tap Submit, to show where the boxes were delivered.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Nếu không có Wi-Fi hoặc 4G/5G thì sao?</span><span class="en">What if I have no Wi-Fi or 4G/5G?</span></summary><div class="a">
+      <span class="vi">Vẫn ghi nhận được — GPS dùng vệ tinh. Dữ liệu được lưu trên điện thoại (⏳) và tự gửi khi có mạng, không cần nhập lại. Không xóa dữ liệu trình duyệt hoặc xóa ứng dụng khi còn mục chưa gửi. Đăng nhập và báo lỗi thì cần có mạng.</span>
+      <span class="en">You can still record. GPS works from satellites. The entry is saved on your phone (⏳) and sends automatically when you have signal, with no need to re-enter it. Don't clear browser data or delete the app while entries are waiting. Logging in and reporting a mistake do need signal.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Mạng yếu, màn hình "Đang gửi…" lâu quá?</span><span class="en">Slow signal: "Sending…" takes a long time?</span></summary><div class="a">
+      <span class="vi">Chờ tối đa 15 giây. Nếu vẫn chưa gửi được, ứng dụng tự lưu trên máy (⏳) và gửi sau. Không cần bấm lại — dữ liệu không bị trùng.</span>
+      <span class="en">It waits up to 15 seconds. If it still can't send, the app saves it on your phone (⏳) and sends it later. No need to tap again; it won't be counted twice.</span></div></details>
+
+    <details class="q"><summary><span class="vi">GPS màu cam hoặc đỏ thì làm gì?</span><span class="en">The GPS is orange or red. What do I do?</span></summary><div class="a">
+      <span class="vi">Ra ngoài trời, tránh mái che và nhà cao tầng, chờ vài giây. Cam: gửi được sau 20 giây. Đỏ: chưa gửi được.</span>
+      <span class="en">Step outside, away from roofs and tall buildings, and wait a few seconds. Orange: you can submit after 20 seconds. Red: you can't submit yet.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Vị trí bị chặn — bật lại thế nào?</span><span class="en">Location is blocked. How do I turn it on?</span></summary><div class="a">
+      <span class="vi">iPhone: Cài đặt → Quyền riêng tư & Bảo mật → Dịch vụ định vị → bật, rồi chọn Safari → "Khi dùng ứng dụng". Android: Cài đặt → Vị trí → bật; trong Chrome: ⋮ → Cài đặt → Cài đặt trang web → Vị trí → cho phép trang SalesData. Sau đó tải lại ứng dụng.</span>
+      <span class="en">iPhone: Settings → Privacy & Security → Location Services → on, then Safari → "While Using the App". Android: Settings → Location → on; in Chrome: ⋮ → Settings → Site settings → Location → allow the SalesData site. Then reload the app.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tôi nhập sai số thùng. Sửa thế nào?</span><span class="en">I entered the wrong number. How do I fix it?</span></summary><div class="a">
+      <span class="vi">Dùng <b>⚠️ Báo lỗi</b> trong tab Doanh số (xem mục 4). Không gửi thêm một lượt mới để sửa.</span>
+      <span class="en">Use <b>⚠️ Report</b> in the My sales tab (see section 4). Don't submit a second entry to correct it.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tôi lỡ gửi một lượt hai lần.</span><span class="en">I sent the same drop-off twice.</span></summary><div class="a">
+      <span class="vi">Báo lỗi trên một trong hai lượt và chọn <b>Mục bị trùng</b>. Sau khi duyệt, lượt đó bị hủy và không tính vào doanh số.</span>
+      <span class="en">Report one of the two entries and choose <b>Duplicate</b>. Once approved, it's voided and no longer counts.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Yêu cầu của tôi bị từ chối. Tại sao?</span><span class="en">My request was rejected. Why?</span></summary><div class="a">
+      <span class="vi">Lý do hiện ngay bên cạnh trạng thái "Bị từ chối". Nếu chưa đồng ý, hãy liên hệ quản lý dữ liệu và giải thích thêm.</span>
+      <span class="en">The reason is shown next to the "Rejected" status. If you still disagree, contact a data manager and explain.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Quá hạn báo lỗi thì sao?</span><span class="en">Too late to report it?</span></summary><div class="a">
+      <span class="vi">Nút Báo lỗi sẽ không hiện. Hãy liên hệ trực tiếp quản lý dữ liệu — họ vẫn có thể sửa, kèm lý do.</span>
+      <span class="en">The Report button won't show. Contact a data manager directly; they can still make the correction, with a reason.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Quên tên đăng nhập hoặc mã PIN?</span><span class="en">Forgot my username or PIN?</span></summary><div class="a">
+      <span class="vi">Liên hệ quản lý của bạn để được tra cứu hoặc cấp mã PIN mới. Nhập sai PIN 5 lần sẽ bị khóa 15 phút.</span>
+      <span class="en">Ask your manager to look it up or give you a new PIN. After 5 wrong PINs, your login is locked for 15 minutes.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Tại sao phải đăng nhập mỗi ngày?</span><span class="en">Why do I log in every day?</span></summary><div class="a">
+      <span class="vi">Để bảo mật. Phiên đăng nhập hết hạn lúc nửa đêm.</span><span class="en">For security. Your login ends at midnight.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Một "thùng" được tính thế nào?</span><span class="en">What counts as one "box"?</span></summary><div class="a">
+      <span class="vi">Một thùng carton nguyên, đúng như khi xuất từ nhà máy.</span><span class="en">One full carton, exactly as shipped from the factory.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Giao ở nhiều nơi: nhập một lần hay nhiều lần?</span><span class="en">Several places: one entry or several?</span></summary><div class="a">
+      <span class="vi">Mỗi điểm giao nhập một lần, ngay tại điểm đó.</span><span class="en">One entry at each place, made while you're there.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Có thể đăng nhập hộ đồng nghiệp không?</span><span class="en">Can I log in for a colleague?</span></summary><div class="a">
+      <span class="vi">Không. Mọi lượt giao được ghi dưới tên của bạn. Giữ bí mật mã PIN.</span><span class="en">No. Every entry is recorded under your name. Keep your PIN private.</span></div></details>
+
+    <details class="q"><summary><span class="vi">Đổi điện thoại mới?</span><span class="en">I changed phones.</span></summary><div class="a">
+      <span class="vi">Chỉ cần đăng nhập trên máy mới. Nếu máy cũ còn mục ⏳ chưa gửi, hãy kết nối mạng cho máy cũ trước.</span>
+      <span class="en">Just log in on the new phone. If the old phone still has ⏳ entries waiting, connect it to signal first so they send.</span></div></details>
+  </section>
+</main>
+</div>
+<footer>SalesData · Super Horse Energy Drink · <a href="guide.html"><span class="vi">Tất cả hướng dẫn</span><span class="en">All guides</span></a></footer>
+</body>
+</html>
