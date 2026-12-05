@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1A4FA0">
-<title>SalesData Manager</title>
+<title>QL · Quản lý bán hàng · SalesData</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -26,12 +26,14 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
   button,select,input,textarea{font:inherit;color:inherit}
   .hidden{display:none!important}
-  header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+  header{background:#C2560C;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
   .hdr{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
   .hdr img{height:44px;background:#fff;border-radius:10px;padding:2px 4px}
   .hdr .ttl{flex:1;min-width:0} .hdr .ttl b{display:block;font-size:17px} .hdr .ttl span{font-size:12.5px;opacity:.85}
   .chip{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
-  .tagline{background:var(--brand-dark);color:var(--gold);text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
+  .rolechip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:1px;border:1px solid rgba(255,255,255,.7)}
+  .rolechip.r-manager{background:#fff;color:#9A3F06} .rolechip.r-admin{background:#F2C230;color:#3A2C00} .rolechip.r-hq{background:#0F6E56;color:#fff}
+  .tagline{background:#8A3A06;color:#FFE3B3;text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
   .wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
   .tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line);overflow-x:auto}
   .tabs button{border:0;background:transparent;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -344,7 +346,7 @@ $('loginBtn').onclick = async () => {
 $('logoutBtn').onclick = () => { session=null; S.del('sd_mgr_session'); showLogin(); };
 function showLogin(){ $('vLogin').classList.remove('hidden'); $('vApp').classList.add('hidden'); $('logoutBtn').classList.add('hidden'); $('who').textContent=''; }
 function showApp(){ $('vLogin').classList.add('hidden'); $('vApp').classList.remove('hidden'); $('logoutBtn').classList.remove('hidden');
-  $('who').textContent = session.name+' · @'+session.username+' · '+session.role; loadQueue(); loadSQ(true); openTab('overview'); }
+  $('who').innerHTML = esc(session.name+' · @'+session.username)+`<span class="rolechip r-${esc(session.role)}">${session.role==='admin'?'Admin':(lang==='vi'?'Quản lý':'Manager')}</span>`; loadQueue(); loadSQ(true); openTab('overview'); }
 
 /* tabs */
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => openTab(b.dataset.tab));
@@ -376,6 +378,7 @@ function renderQueue(){
       <div class="change">${changeHtml(c)}</div>
       <div class="kv">
         <span>${esc(t('employee'))}</span><span><b>${esc(e.n||c.owner)}</b> @${esc(c.owner)}</span>
+        <span>${esc(t('productL'))}</span><span>${e.p==='PINK'?'<b style="color:#D6246E">Super Horse Pink</b>':'Super Horse Energy Drink'}</span>
         <span>${esc(t('entryTime'))}</span><span>${e.t?esc(dt(e.t)):''}${e.off?` · <i>${esc(t('sentLater'))}</i>`:''}</span>
         <span>${esc(t('location'))}</span><span>${e.lat?`<a href="${mapUrl(e)}" target="_blank" rel="noopener">${esc(t('openMap'))}</a> · ${esc(t('gps'))} ±${e.acc} m ${esc(e.g)}`:''}</span>
         <span>${esc(t('reason'))}</span><span>${esc(reasonTxt(c))}</span>
@@ -451,11 +454,11 @@ function statusPills(r){
 }
 function renderResults(){
   const e = $('sEmp').value, st = $('sStatus').value;
-  const rows = R.rows.filter(r => (!e || r.u===e) && (!st || (st==='pend' ? !!r.pend : r[st]))).sort((a,b)=>b.t-a.t);
+  const rows = R.rows.filter(r => (!e || r.u===e) && (!st || (st==='pend' ? !!r.pend : r[st])) && (r.b>0 || r.am || r.pend || r.v || st)).sort((a,b)=>b.t-a.t);
   $('sUpd').textContent = rows.length + ' · ' + t('updated',{t:hm(R.generated)});
   $('results').innerHTML = rows.length ? `<table class="t"><thead><tr><th>${esc(t('cTime'))}</th><th>${esc(t('cEmp'))}</th><th class="num">${esc(t('cBoxes'))}</th><th>${esc(t('cStatus'))}</th><th>${esc(t('cMap'))}</th><th></th></tr></thead><tbody>${
     rows.slice(0,500).map(r => `<tr class="${r.v?'void':''}"><td>${esc(dt(r.t))}</td><td>${esc(r.n)}</td>
-      <td class="num"><b>${nf(r.b)}</b>${r.am?` <span style="color:var(--muted)">(${esc(t('orig'))} ${nf(r.ob)})</span>`:''}</td>
+      <td class="num"><b>${nf(r.b)}</b>${r.p==='PINK'?' <span style="color:#D6246E;font-weight:700">Pink</span>':' <span style="color:var(--muted)">SH</span>'}${r.am?` <span style="color:var(--muted)">(${esc(t('orig'))} ${nf(r.ob)})</span>`:''}</td>
       <td>${statusPills(r)}</td><td><a href="${mapUrl(r)}" target="_blank" rel="noopener">↗</a></td>
       <td>${!r.v && !r.pend ? `<button class="btn ghost" style="min-height:30px;padding:4px 10px" data-fix="${esc(r.id)}">${esc(t('fix'))}</button>` : ''}</td></tr>`).join('')}</tbody></table>`
     : `<div class="empty">${esc(t('none'))}</div>`;
@@ -466,7 +469,7 @@ function openFix(r){
   document.querySelectorAll('input[name=fk]').forEach(i => i.checked=false);
   document.querySelectorAll('#fixModal .opt').forEach(o => o.classList.remove('on'));
   $('fixQtyWrap').classList.add('hidden'); $('fixSend').disabled = true;
-  $('fixEntry').textContent = `${r.n} · ${dt(r.t)} · ${nf(r.b)} ${t('boxes')}`;
+  $('fixEntry').textContent = `${r.n} · ${dt(r.t)} · ${r.p==='PINK'?'Super Horse Pink':'Super Horse'} · ${nf(r.b)} ${t('boxes')}`;
   const hist = R.corrections.filter(c => c.entryId===r.id).sort((a,b)=>a.requestedAt-b.requestedAt);
   $('fixHist').innerHTML = hist.length ? `<b>${esc(t('history'))}</b>` + hist.map(c =>
     `<div>${esc(dt(c.requestedAt))} · ${esc(c.id)} · ${c.type==='void'?esc(t('voidEntry')):nf(c.oldBoxes)+' → '+nf(c.newBoxes)} · <b>${esc(t('s'+c.status))}</b> ${c.reviewedBy?'· @'+esc(c.reviewedBy):''} ${c.reviewNote?'· “'+esc(c.reviewNote)+'”':''}</div>`).join('') : '';
@@ -475,14 +478,14 @@ function openFix(r){
 function fixValid(){
   const k = (document.querySelector('input[name=fk]:checked')||{}).value;
   if (!k || !$('fixNote').value.trim()) return false;
-  if (k==='amend') { const n = parseInt($('fixQty').value,10); return n>=1 && n<=MAX_BOXES && n!==fixRow.b; }
+  if (k==='amend') { const v=$('fixQty').value; if(!/^\d+$/.test(v)) return false; const n = parseInt(v,10); return n>=(fixRow.visit?0:1) && n<=MAX_BOXES && n!==fixRow.b; }
   return true;
 }
 document.querySelectorAll('input[name=fk]').forEach(i => i.onchange = () => {
   document.querySelectorAll('#fixModal .opt').forEach(o => o.classList.toggle('on', o.dataset.k===i.value));
   $('fixQtyWrap').classList.toggle('hidden', i.value!=='amend'); $('fixSend').disabled = !fixValid();
 });
-$('fixQty').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,4); $('fixSend').disabled = !fixValid(); });
+$('fixQty').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4); $('fixSend').disabled = !fixValid(); });
 $('fixNote').addEventListener('input', () => $('fixSend').disabled = !fixValid());
 $('fixClose').onclick = () => $('fixModal').style.display = 'none';
 $('fixSend').onclick = async () => {
@@ -520,7 +523,7 @@ Object.assign(T.vi, {
   kSH:'Tồn SH', kPINK:'Tồn Pink', kNeg:'DL1 tồn âm', kPend:'Chờ duyệt kho', kLate:'Hàng về >24h chưa nhận', kEom:'Đã kiểm kê cuối tháng',
   cDl1:'DL1', cTeam:'Nhóm', cNowSH:'Tồn SH', cNowPINK:'Tồn Pink', cCover:'Đủ bán (ngày)', cIn:'Nhập', cSalesM:'Bán', cOther:'Xuất khác', cAdj:'Điều chỉnh', cLastCount:'Kiểm kê gần nhất', cEom:'Cuối tháng', cFlags:'Cảnh báo',
   f_negative:'Tồn âm', f_low:'Sắp hết', f_delivery_late:'Hàng chưa nhận', f_pending:'Chờ duyệt', f_count_overdue:'Lâu chưa kiểm kê', f_eom_overdue:'Quá hạn kiểm kê CT',
-  ms_Open:'Chưa kiểm kê', ms_Counted:'Đã kiểm kê', ms_Locked:'Đã chốt', ms_Reopened:'Mở lại', reopenedBy:'Mở lại bởi', err_later_locked:'Phải mở lại tháng chốt gần nhất trước.', recountAsk:'Đã từ chối — DL1 phải kiểm kê cuối tháng lại.',
+  productL:'Sản phẩm', ms_Open:'Chưa kiểm kê', ms_Counted:'Đã kiểm kê', ms_Locked:'Đã chốt', ms_Reopened:'Mở lại', reopenedBy:'Mở lại bởi', err_later_locked:'Phải mở lại tháng chốt gần nhất trước.', recountAsk:'Đã từ chối — DL1 phải kiểm kê cuối tháng lại.',
   backOverview:'Tổng quan', dMapT:'Bản đồ nhập xuất', dMapS:'Lọc theo loại (ví dụ "Nhận hàng") để xem các điểm có tập trung tại kho DL1 không. ★ = vị trí kho DL1.',
   dMovesT:'Nhật ký nhập xuất', dCountsT:'Kiểm kê', dDispT:'Phiếu xuất từ HQ', dMonthsT:'Chốt tháng', allTypes:'Tất cả loại', allProducts:'Tất cả sản phẩm', allTeam:'Cả nhóm',
   t_receive:'Nhận hàng', t_dropoff:'Giao sau DL1', t_dl1sale:'Bán tại DL1', t_return_hq:'Trả về công ty', t_damaged:'Hỏng / hết hạn', t_promo:'Khuyến mãi', t_count_adj:'Điều chỉnh kiểm kê',
@@ -545,7 +548,7 @@ Object.assign(T.en, {
   kSH:'Stock SH', kPINK:'Stock Pink', kNeg:'DL1s below zero', kPend:'Stock approvals waiting', kLate:'Deliveries >24 h not received', kEom:'Month-end counted',
   cDl1:'DL1', cTeam:'Team', cNowSH:'SH now', cNowPINK:'Pink now', cCover:'Days of cover', cIn:'In', cSalesM:'Sales', cOther:'Other out', cAdj:'Adjust.', cLastCount:'Last stocktake', cEom:'Month-end', cFlags:'Alerts',
   f_negative:'Below zero', f_low:'Low stock', f_delivery_late:'Delivery not received', f_pending:'Pending', f_count_overdue:'Count overdue', f_eom_overdue:'Month-end overdue',
-  ms_Open:'Not counted', ms_Counted:'Counted', ms_Locked:'Closed', ms_Reopened:'Reopened', reopenedBy:'Reopened by', err_later_locked:'Reopen the most recent closed month first.', recountAsk:'Rejected — the DL1 must redo the month-end count.',
+  productL:'Product', ms_Open:'Not counted', ms_Counted:'Counted', ms_Locked:'Closed', ms_Reopened:'Reopened', reopenedBy:'Reopened by', err_later_locked:'Reopen the most recent closed month first.', recountAsk:'Rejected — the DL1 must redo the month-end count.',
   backOverview:'Overview', dMapT:'Movement map', dMapS:'Filter by type (e.g. "Received") to see whether entries cluster at the DL1 warehouse. ★ = DL1 warehouse.',
   dMovesT:'Movement log', dCountsT:'Stocktakes', dDispT:'Dispatches from HQ', dMonthsT:'Month close', allTypes:'All types', allProducts:'All products', allTeam:'Whole team',
   t_receive:'Received', t_dropoff:'Drop-off', t_dl1sale:'Sold at DL1', t_return_hq:'Return to HQ', t_damaged:'Damaged / expired', t_promo:'Promotion', t_count_adj:'Stocktake adjustment',

@@ -123,6 +123,14 @@
   .seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:800;font-size:14.5px;color:var(--muted)}
   .seg button.on{border-color:var(--brand);color:var(--brand);background:#F1F6FD}
   .seg button.pink.on{border-color:#D6246E;color:#D6246E;background:#FDEFF5}
+  .pq{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:10px;margin:8px 0}
+  .pq .pql{font-weight:800;font-size:15px;margin:0;color:var(--brand)}
+  .pq.pink .pql{color:#D6246E} .pq.pink input{border-color:#F3B7CF}
+  .pq input.big{font-size:30px;padding:10px 8px} .pq .sub2{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
+  .ptot{display:flex;justify-content:space-between;font-weight:800;margin:4px 0 2px;padding-top:6px;border-top:1px dashed var(--line)}
+  .lines{display:grid;gap:6px;margin-top:6px}
+  .ln{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+  .ln .p{font-weight:700} .ln .p.pk{color:#D6246E} .ln.zero b{color:var(--muted);font-weight:600}
   select.sel{width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
   .stile .v.neg{color:var(--red)}
   .stile .pend{font-size:12.5px;color:#8A4B00;font-weight:700;margin-top:2px}
@@ -220,10 +228,10 @@
     <div class="card">
       <div id="dl1PickWrap" class="hidden"><label for="dl1Pick" style="margin-top:0" data-i="fromDl1"></label>
         <select id="dl1Pick" class="sel"></select></div>
-      <label data-i="productLabel" id="prodLbl"></label>
-      <div class="seg" id="prodSeg"><button data-p="SH" class="on">Super Horse Energy Drink</button><button data-p="PINK" class="pink">Super Horse Pink</button></div>
-      <label for="boxes" data-i="boxesLabel"></label>
-      <input id="boxes" class="big" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0">
+      <label data-i="boxesLabel" style="margin-bottom:0"></label>
+      <div class="pq"><label for="boxSH" class="pql">Super Horse Energy Drink</label><input id="boxSH" class="big bq" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0"></div>
+      <div class="pq pink"><label for="boxPINK" class="pql">Super Horse Pink</label><input id="boxPINK" class="big bq" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0"></div>
+      <div class="ptot"><span data-i="totalLbl"></span><span id="boxTot">0</span></div>
       <div class="hint" data-i="boxesHint"></div>
       <div class="err" id="boxErr"></div>
       <button class="btn" id="confirmBtn" disabled data-i="confirm"></button>
@@ -239,7 +247,8 @@
       <div class="big-num" id="rBoxes"></div>
       <div class="center sub" data-i="boxesUnit"></div>
       <div style="margin-top:14px">
-        <div class="row"><span class="k" data-i="rProduct"></span><span class="v" id="rProd"></span></div>
+        <div class="row"><span class="k">Super Horse</span><span class="v" id="rSH"></span></div>
+        <div class="row"><span class="k" style="color:#D6246E">Super Horse Pink</span><span class="v" id="rPINK"></span></div>
         <div class="row hidden" id="rDl1Row"><span class="k" data-i="fromDl1"></span><span class="v" id="rDl1"></span></div>
         <div class="row"><span class="k" data-i="rEmployee"></span><span class="v" id="rEmp"></span></div>
         <div class="row"><span class="k" data-i="rTime"></span><span class="v" id="rTime"></span></div>
@@ -276,7 +285,7 @@
     <div id="mineBody"></div>
   </section>
 
-  <div class="foot">SalesData · v4.0</div>
+  <div class="foot">SalesData · v4.1</div>
 </div>
 
 <!-- Welcome / mission screen (once per login) -->
@@ -301,10 +310,9 @@
   <div class="box" style="max-height:94vh;overflow:auto">
     <h1 id="mvTitle"></h1>
     <p class="sub" id="mvSub"></p>
-    <div id="mvProdWrap"><label data-i="productLabel"></label>
-      <div class="seg" id="mvSeg"><button data-p="SH" class="on">Super Horse Energy Drink</button><button data-p="PINK" class="pink">Super Horse Pink</button></div></div>
-    <label for="mvQty" data-i="qtyBoxes"></label>
-    <input id="mvQty" class="big" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="0">
+    <label data-i="qtyBoxes" id="mvQtyLbl" style="margin-bottom:0"></label>
+    <div class="pq" id="mvRowSH"><label for="mvSH" class="pql">Super Horse Energy Drink<span class="sub2" id="mvExpSH"></span></label><input id="mvSH" class="big mq" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" placeholder="0"></div>
+    <div class="pq pink" id="mvRowPINK"><label for="mvPINK" class="pql">Super Horse Pink<span class="sub2" id="mvExpPINK"></span></label><input id="mvPINK" class="big mq" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" placeholder="0"></div>
     <label for="mvNote" id="mvNoteLbl"></label>
     <textarea id="mvNote" maxlength="300"></textarea>
     <div class="gmini"><span class="dot" id="mvDot"></span><span id="mvGps"></span></div>
@@ -356,6 +364,7 @@
     <div id="repQtyWrap" class="hidden">
       <label for="repQty" data-i="newQty"></label>
       <input id="repQty" class="big" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0">
+      <p class="hint" id="repQtyHint"></p>
     </div>
     <label class="opt" data-k="duplicate"><input type="radio" name="rk" value="duplicate"><span data-i="optDup"></span></label>
     <label class="opt" data-k="not_mine"><input type="radio" name="rk" value="not_mine"><span data-i="optNotMine"></span></label>
@@ -404,8 +413,8 @@ const T = {
     lgOrange:'Cam: trung bình (±21–50 m) — gửi được sau 20 giây chờ',
     lgRed:'Đỏ: yếu (trên ±50 m) — không gửi được',
     gpsWhy:'Màu sắc cho biết độ chính xác của vị trí GPS, không phải tín hiệu điện thoại. Để GPS tốt hơn: đứng ngoài trời, tránh mái che và nhà cao tầng, chờ vài giây.',
-    boxesLabel:'Số thùng đã giao', boxesHint:'Từ 1 đến 2.400 thùng', boxesUnit:'thùng',
-    errBoxes:'Nhập số từ 1 đến 2.400.',
+    boxesLabel:'Số thùng đã giao', boxesHint:'Mỗi loại từ 0 đến 2.400 thùng — để trống nếu không giao loại đó.', boxesUnit:'thùng', totalLbl:'Tổng',
+    errBoxes:'Mỗi loại từ 0 đến 2.400, ít nhất một loại lớn hơn 0.', repQty0:'Có thể nhập 0 nếu không giao loại này.', moreDays:'',
     confirm:'Xác nhận',
     whyGps:'Chờ GPS chuyển sang màu xanh…', whyOrange:'GPS cam — có thể xác nhận sau {s} giây nữa, hoặc chờ màu xanh.',
     whyRed:'GPS đỏ — chưa thể gửi. Hãy ra chỗ thoáng.', whyBoxes:'Nhập số thùng.',
@@ -421,7 +430,7 @@ const T = {
     expired:'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
     tagline:'Dữ liệu chính xác → Quyết định tốt hơn → Cùng phát triển',
     hello:'Xin chào, {n}!',
-    tabStock:'Kho DL1', fromDl1:'Hàng lấy từ DL1', productLabel:'Sản phẩm', rProduct:'Sản phẩm', qtyBoxes:'Số thùng',
+    tabStock:'Kho DL1', fromDl1:'Hàng lấy từ DL1', productLabel:'Sản phẩm', rProduct:'Sản phẩm', qtyBoxes:'Số thùng', qtyRecv:'Số thùng thực nhận', expQ:'Phiếu: {n}',
     noDl1:'Bạn chưa được giao DL1 nào. Liên hệ admin nếu bạn phụ trách kho DL1.', curStock:'Tồn kho hiện tại', pendingN:'{n} thùng chờ duyệt',
     negWarn:'Tồn âm — hãy kiểm kê', expectedT:'Hàng đang về', dispatchLine:'Phiếu {no} · dự kiến {d}', confirmReceive:'Nhận hàng',
     aSale:'Bán tại DL1', aCount:'Kiểm kê', aReturn:'Trả về công ty', aDamaged:'Hàng hỏng / hết hạn', aPromo:'Hàng khuyến mãi',
@@ -478,8 +487,8 @@ const T = {
     lgOrange:'Orange: fair (±21–50 m) — can submit after 20 s wait',
     lgRed:'Red: poor (worse than ±50 m) — cannot submit',
     gpsWhy:'The colour shows how accurate the GPS position is, not your phone signal. For better GPS: stand outdoors, away from roofs and tall buildings, and wait a few seconds.',
-    boxesLabel:'Boxes dropped off', boxesHint:'1 to 2,400 boxes', boxesUnit:'boxes',
-    errBoxes:'Enter a number from 1 to 2,400.',
+    boxesLabel:'Boxes dropped off', boxesHint:'0 to 2,400 per product — leave blank if none of that product.', boxesUnit:'boxes', totalLbl:'Total',
+    errBoxes:'0 to 2,400 per product, at least one above 0.', repQty0:'You can enter 0 if none of this product was delivered.', moreDays:'',
     confirm:'Confirm',
     whyGps:'Waiting for GPS to turn green…', whyOrange:'GPS orange — you can confirm in {s} s, or wait for green.',
     whyRed:'GPS red — cannot submit yet. Move to an open area.', whyBoxes:'Enter the number of boxes.',
@@ -495,7 +504,7 @@ const T = {
     expired:'Your session has expired. Please log in again.',
     tagline:'Accurate data → Better decisions → Growing together',
     hello:'Hello, {n}!',
-    tabStock:'DL1 stock', fromDl1:'From DL1', productLabel:'Product', rProduct:'Product', qtyBoxes:'Boxes',
+    tabStock:'DL1 stock', fromDl1:'From DL1', productLabel:'Product', rProduct:'Product', qtyBoxes:'Boxes', qtyRecv:'Boxes actually received', expQ:'Note: {n}',
     noDl1:'You are not assigned to a DL1. Contact the admin if you look after a DL1 warehouse.', curStock:'Current stock', pendingN:'{n} boxes pending approval',
     negWarn:'Below zero — please do a stocktake', expectedT:'Deliveries on the way', dispatchLine:'Note {no} · expected {d}', confirmReceive:'Receive',
     aSale:'Sold at DL1', aCount:'Stocktake', aReturn:'Return to HQ', aDamaged:'Damaged / expired', aPromo:'Free promotion',
@@ -678,14 +687,19 @@ document.addEventListener('visibilitychange',()=>{
   else if(!$('vEntry').classList.contains('hidden')||!$('vStock').classList.contains('hidden')) startGps();
 });
 
-/* ---------- boxes ---------- */
-function boxVal(){const v=$('boxes').value;return /^\d+$/.test(v)?parseInt(v,10):NaN}
-function boxesOk(){const n=boxVal();return n>=MIN_BOXES&&n<=MAX_BOXES}
-$('boxes').addEventListener('input',e=>{
-  e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,4);
-  $('boxErr').textContent = e.target.value && !boxesOk() ? t('errBoxes') : '';
+/* ---------- boxes (v4.1: both products at once) ---------- */
+const PRODS=['SH','PINK'];
+function qv(id){const v=$(id).value;return v===''?0:(/^\d+$/.test(v)?parseInt(v,10):NaN)}
+function boxLines(){return PRODS.map(p=>({p,b:qv('box'+p)}))}
+function boxTotal(){return boxLines().reduce((a,l)=>a+(l.b||0),0)}
+function boxesOk(){const L=boxLines();return L.every(l=>l.b>=0&&l.b<=MAX_BOXES)&&L.some(l=>l.b>0)}
+document.querySelectorAll('.bq').forEach(i=>i.addEventListener('input',e=>{
+  e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4);
+  const bad=boxLines().some(l=>l.b>MAX_BOXES);
+  $('boxErr').textContent = bad ? t('errBoxes') : '';
+  $('boxTot').textContent = nf(boxTotal());
   updateConfirm();
-});
+}));
 function updateConfirm(){
   if($('vEntry').classList.contains('hidden')) return;
   const g=gpsOk(), b=boxesOk();
@@ -697,12 +711,12 @@ function updateConfirm(){
 $('confirmBtn').onclick=()=>{
   if(!sessionValid()){alert(t('expired'));show('vLogin');return}
   const g=gpsOk(); if(!g.ok||!boxesOk()) return;
-  const n=boxVal();
+  const n=boxTotal(), lines=boxLines();
   const go=()=>{
     const f=gps.best;
     const myD=dl1sMine(), dl1=myD.length===1?myD[0].code:(myD.length>1?$('dl1Pick').value:'');
-    pending={id:uid(),boxes:n,lat:f.lat,lng:f.lng,acc:f.acc,gpsStatus:band(f.acc),deviceTime:new Date().toISOString(),product:prod,dl1:dl1};
-    $('rProd').textContent=P[prod]; $('rDl1Row').classList.toggle('hidden',!dl1); $('rDl1').textContent=dl1?dl1Label(dl1):'';
+    pending={id:uid(),boxes:n,lines:lines,lat:f.lat,lng:f.lng,acc:f.acc,gpsStatus:band(f.acc),deviceTime:new Date().toISOString(),dl1:dl1};
+    $('rSH').textContent=nf(lines[0].b)+' '+t('boxes'); $('rPINK').textContent=nf(lines[1].b)+' '+t('boxes'); $('rDl1Row').classList.toggle('hidden',!dl1); $('rDl1').textContent=dl1?dl1Label(dl1):'';
     $('rBoxes').textContent=n.toLocaleString(lang==='vi'?'vi-VN':'en-US');
     $('rEmp').textContent=(session.name||'')+' (@'+session.username+')';
     $('rTime').textContent=fmtTime(new Date(pending.deviceTime));
@@ -714,7 +728,7 @@ $('confirmBtn').onclick=()=>{
     $('bigNum').textContent=n.toLocaleString(lang==='vi'?'vi-VN':'en-US');
     $('bigModal').style.display='flex';
     $('bigYes').onclick=()=>{$('bigModal').style.display='none';go()};
-    $('bigNo').onclick=()=>{$('bigModal').style.display='none';$('boxes').focus()};
+    $('bigNo').onclick=()=>{$('bigModal').style.display='none';$('boxSH').focus()};
   } else go();
 };
 $('backBtn').onclick=()=>{pending=null;show('vEntry')};
@@ -740,7 +754,7 @@ $('submitBtn').onclick=async()=>{
   $('dTitle').textContent=t(sent?'doneTitle':'queuedTitle');
   $('dSub').textContent=t(sent?'doneSub':'queuedSub');
   $('dBoxes').textContent=rec.boxes.toLocaleString(lang==='vi'?'vi-VN':'en-US')+' '+t('boxesUnit');
-  pending=null; $('boxes').value=''; setProd('SH'); show('vDone'); renderQueue(); if(sent) setTimeout(()=>loadStock(true),500);
+  pending=null; $('boxSH').value=''; $('boxPINK').value=''; $('boxTot').textContent='0'; show('vDone'); renderQueue(); if(sent) setTimeout(()=>loadStock(true),500);
 };
 $('newBtn').onclick=()=>{
   if(!sessionValid()){session=null;S.del('sh_session');renderHeader();show('vLogin');return}
@@ -787,8 +801,6 @@ const APPROVE_TYPES=['damaged','promo'];
 let stock=S.get('sh_stock',null), curDl1=S.get('sh_curDl1',null), prod='SH', mv=null, st=null, miniTimer=null;
 function dl1sMine(){ return stock&&session&&stock.u===session.username ? (stock.dl1s||[]) : []; }
 function dl1Label(code){ const d=dl1sMine().find(x=>x.code===code); return d?code+' · '+d.name:code; }
-function setProd(p){ prod=p; document.querySelectorAll('#prodSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p)); }
-document.querySelectorAll('#prodSeg button').forEach(b=>b.onclick=()=>setProd(b.dataset.p));
 function fillDl1Pick(){
   const list=dl1sMine(); $('dl1PickWrap').classList.toggle('hidden',list.length<2);
   if(list.length<2) return;
@@ -822,7 +834,7 @@ function renderStock(){
   if(!list.some(d=>d.code===curDl1)) curDl1=list[0].code;
   const d=list.find(x=>x.code===curDl1);
   const queued=S.get('sh_queue',[]).filter(q=>q._action&&q.username===session.username&&q.dl1===d.code);
-  const queuedDisp=new Set(queued.filter(q=>q._action==='receive').map(q=>q.dispatchId));
+  const queuedDisp=new Set(); queued.filter(q=>q._action==='receive').forEach(q=>(q.lines?q.lines.map(l=>l.dispatchId):[q.dispatchId]).forEach(x=>queuedDisp.add(x)));
   if(list.length>1) html+=`<select class="sel" id="kDl1" style="margin-top:8px">${list.map(x=>`<option value="${esc(x.code)}"${x.code===d.code?' selected':''}>${esc(x.code+' · '+x.name)}</option>`).join('')}</select>`;
   else html+=`<p class="ctitle" style="margin:10px 0 0">${esc(d.code+' · '+d.name)}</p>`;
   // month-end banner
@@ -843,8 +855,8 @@ function renderStock(){
   html+=`<div class="tiles" style="margin-top:12px">${['SH','PINK'].map(p=>{ const b=d.bal[p]||0, pe=d.pend[p]||0;
     return `<div class="tile stile"><div class="l">${esc(P[p])}</div><div class="v${b<0?' neg':''}">${nf(b)}</div><div class="u">${esc(t('boxes'))}</div>${pe?`<div class="pend">${esc(t('pendingN',{n:nf(pe)}))}</div>`:''}${b<0?`<div class="pend" style="color:var(--red)">${esc(t('negWarn'))}</div>`:''}</div>`; }).join('')}</div>`;
   // expected deliveries
-  const disp=(d.dispatches||[]).filter(x=>!queuedDisp.has(x.id));
-  if(disp.length) html+=`<div class="card"><p class="ctitle">🚚 ${esc(t('expectedT'))}</p>${disp.map(x=>`<div class="dispatch"><div class="i"><b>${nf(x.boxes)}</b> ${esc(t('boxes'))} · ${esc(P[x.p])}<div class="s">${esc(t('dispatchLine',{no:x.noteNo,d:fmtD(x.expected)}))}</div></div><button class="btn" style="margin:0;width:auto;padding:12px 14px" data-recv="${esc(x.id)}">${esc(t('confirmReceive'))}</button></div>`).join('')}</div>`;
+  const disp=deliveries(d).filter(g=>!g.lines.some(x=>queuedDisp.has(x.id)));
+  if(disp.length) html+=`<div class="card"><p class="ctitle">🚚 ${esc(t('expectedT'))}</p>${disp.map(g=>`<div class="dispatch"><div class="i">${g.lines.map(x=>`<div><b>${nf(x.boxes)}</b> ${esc(t('boxes'))} · <span${x.p==='PINK'?' style="color:#D6246E"':''}>${esc(P[x.p])}</span></div>`).join('')}<div class="s">${esc(t('dispatchLine',{no:g.noteNo,d:fmtD(g.expected)}))}</div></div><button class="btn" style="margin:0;width:auto;padding:12px 14px" data-recv="${esc(g.group)}">${esc(t('confirmReceive'))}</button></div>`).join('')}</div>`;
   // actions
   html+=`<div class="card"><div class="acts">
     <button class="act wide" data-mv="dl1sale"><span>🛒</span>${esc(t('aSale'))}</button>
@@ -854,7 +866,9 @@ function renderStock(){
     <button class="act" data-mv="promo"><span>🎁</span>${esc(t('aPromo'))}</button></div>
     <p class="hint" style="margin-top:10px">${esc(d.lastCount?t('lastCount',{d:fmtTime(new Date(d.lastCount.t)),u:d.lastCount.u}):t('neverCounted'))}</p></div>`;
   // recent movements
-  const rows=queued.map(q=>({q:true,t:Date.parse(q.deviceTime),n:session.name,u:session.username,type:q.type||'receive',p:q.product,qty:(q.type==='dl1sale'||q.type==='return_hq'||q.type==='damaged'||q.type==='promo'?-1:1)*q.qty,status:'Queued',note:q.note}))
+  const sg=q=>(q.type==='dl1sale'||q.type==='return_hq'||q.type==='damaged'||q.type==='promo'?-1:1);
+  const rows=[].concat(...queued.map(q=>(q.lines?q.lines.filter(l=>(l.b!=null?l.b:l.qty)>0).map(l=>({p:l.p,n:l.b!=null?l.b:l.qty})):[{p:q.product,n:q.qty}])
+      .map(l=>({q:true,t:Date.parse(q.deviceTime),n:session.name,u:session.username,type:q.type||'receive',p:l.p,qty:sg(q)*l.n,status:'Queued',note:q.note}))))
     .concat(d.moves||[]);
   html+=`<div class="card"><p class="ctitle">${esc(t('recentT'))}</p>${rows.length?rows.slice(0,60).map(m=>{
     const pill=m.q?`<span class="pill p-q">⏳ ${esc(t('queuedLbl'))}</span>`:(m.status!=='Posted'?`<span class="pill ${m.status==='Pending'?'p-pend':m.status==='Rejected'?'p-rej':'p-void'}">${esc(t('s_'+m.status))}</span>`:'');
@@ -868,7 +882,7 @@ function renderStock(){
   if(stock&&stock.generated) $('kUpd').textContent=t('updatedAt',{t:hm(stock.generated)});
   if($('kDl1')) $('kDl1').onchange=()=>{curDl1=$('kDl1').value;S.set('sh_curDl1',curDl1);renderStock()};
   $('stockBody').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>openMove(b.dataset.mv));
-  $('stockBody').querySelectorAll('[data-recv]').forEach(b=>b.onclick=()=>openMove('receive',(d.dispatches||[]).find(x=>x.id===b.dataset.recv)));
+  $('stockBody').querySelectorAll('[data-recv]').forEach(b=>b.onclick=()=>openMove('receive',deliveries(d).find(g=>g.group===b.dataset.recv)));
   if($('kCount')) $('kCount').onclick=()=>{ if(d.eom&&d.eom.count&&d.eom.count.pending>0){ alert(t('err_eom_pending')); return; } openCount('spot'); };
   if($('kEom')) $('kEom').onclick=()=>openCount('eom');
   if($('kEomRe')) $('kEomRe').onclick=()=>recountEom($('kEomRe').dataset.sid);
@@ -897,39 +911,56 @@ function tickMini(){
 function openMini(){ startGps(); clearInterval(miniTimer); miniTimer=setInterval(tickMini,1000); tickMini(); }
 function closeMini(){ clearInterval(miniTimer); miniTimer=null; }
 
-/* stock movement + receive */
-function setMvProd(p){ mv.p=p; document.querySelectorAll('#mvSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p)); }
-document.querySelectorAll('#mvSeg button').forEach(b=>b.onclick=()=>{setMvProd(b.dataset.p);tickMini()});
-function openMove(type,disp){
+/* stock movement + receive (v4.1: both products in one entry) */
+function deliveries(d){   // HQ dispatch lines grouped into one delivery (same Delivery ID)
+  const m=new Map();
+  (d.dispatches||[]).forEach(x=>{ const k=x.group||x.id; const g=m.get(k)||{group:k,noteNo:x.noteNo,expected:x.expected,lines:[]}; g.lines.push(x); m.set(k,g); });
+  return [...m.values()].map(g=>(g.lines.sort((a,b)=>PRODS.indexOf(a.p)-PRODS.indexOf(b.p)),g));
+}
+function openMove(type,deliv){
   const d=dl1sMine().find(x=>x.code===curDl1); if(!d) return;
-  mv={type,disp,dl1:d.code,p:disp?disp.p:'SH',since:Date.now()};
-  $('mvErr').textContent=''; $('mvNote').value=''; setMvProd(mv.p);
-  $('mvProdWrap').classList.toggle('hidden',!!disp);
+  mv={type,deliv,dl1:d.code,since:Date.now()};
+  $('mvErr').textContent=''; $('mvNote').value='';
   const titles={receive:'receiveT',dl1sale:'aSale',return_hq:'aReturn',damaged:'aDamaged',promo:'aPromo'};
   const subs={dl1sale:'saleS',return_hq:'returnS',damaged:'damagedS',promo:'promoS'};
   $('mvTitle').textContent=t(titles[type]);
-  $('mvSub').textContent=(disp?t('receiveS',{no:disp.noteNo,p:P[disp.p],n:nf(disp.boxes)}):t(subs[type]))+' · '+d.code+(APPROVE_TYPES.includes(type)?' · '+t('needApproval'):'');
-  $('mvQty').value=disp?String(disp.boxes):'';
+  $('mvSub').textContent=(deliv?t('dispatchLine',{no:deliv.noteNo,d:fmtD(deliv.expected)}):t(subs[type]))+' · '+d.code+(APPROVE_TYPES.includes(type)?' · '+t('needApproval'):'');
+  $('mvQtyLbl').textContent=t(deliv?'qtyRecv':'qtyBoxes');
+  PRODS.forEach(p=>{
+    const line=deliv?deliv.lines.find(x=>x.p===p):null;
+    $('mvRow'+p).classList.toggle('hidden',!!deliv&&!line);
+    $('mv'+p).value=line?String(line.boxes):'';
+    $('mvExp'+p).textContent=line?t('expQ',{n:nf(line.boxes)}):'';
+  });
   $('mvNoteLbl').textContent=t(type==='receive'?'noteShort':type==='dl1sale'?'noteOpt':'noteReq');
   $('mvSend').textContent=t(APPROVE_TYPES.includes(type)?'mvSendApproval':'mvSend');
-  $('mvModal').style.display='flex'; openMini(); if(!disp) setTimeout(()=>$('mvQty').focus(),60);
+  $('mvModal').style.display='flex'; openMini(); if(!deliv) setTimeout(()=>$('mvSH').focus(),60);
 }
+function mvLines(){ return PRODS.filter(p=>!$('mvRow'+p).classList.contains('hidden')).map(p=>({p,b:qv('mv'+p)})); }
 function mvValid(){
   if(!mv) return false;
-  const v=$('mvQty').value, n=/^\d+$/.test(v)?parseInt(v,10):NaN, note=$('mvNote').value.trim();
-  if(mv.type==='receive'){ if(!(n>=0&&n<=20000)) return false; if(n!==mv.disp.boxes&&!note) return false; }
-  else { if(!(n>=1&&n<=MAX_BOXES)) return false; if(mv.type!=='dl1sale'&&!note) return false; }
+  const L=mvLines(), note=$('mvNote').value.trim();
+  if(mv.type==='receive'){
+    if(L.some(l=>!(l.b>=0))) return false;
+    const differs=L.some(l=>l.b!==mv.deliv.lines.find(x=>x.p===l.p).boxes);
+    if(differs&&!note) return false;
+  } else {
+    if(L.some(l=>!(l.b>=0&&l.b<=MAX_BOXES))||!L.some(l=>l.b>0)) return false;
+    if(mv.type!=='dl1sale'&&!note) return false;
+  }
   return stockGps(mv.since).ok;
 }
-$('mvQty').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,5);tickMini()});
+document.querySelectorAll('.mq').forEach(i=>i.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,7);tickMini()}));
 $('mvNote').addEventListener('input',tickMini);
 $('mvClose').onclick=()=>{ $('mvModal').style.display='none'; mv=null; closeMini(); };
 $('mvSend').onclick=async()=>{
   if(!mvValid()) return;
-  const f=gps.best, n=parseInt($('mvQty').value,10);
-  const rec={_action:mv.type==='receive'?'receive':'stock_move',id:uid(),dl1:mv.dl1,product:mv.p,type:mv.type,qty:n,note:$('mvNote').value.trim(),
-    dispatchId:mv.disp?mv.disp.id:'',lat:f.lat,lng:f.lng,acc:f.acc,deviceTime:new Date().toISOString(),token:session.token,username:session.username,name:session.name};
-  $('mvSend').disabled=true; busy(true,t('sending'),t('sendingSub'),nf(n)+' '+t('boxes'));
+  const f=gps.best, L=mvLines(), tot=L.reduce((a,l)=>a+l.b,0);
+  const rec={_action:mv.type==='receive'?'receive':'stock_move',id:uid(),dl1:mv.dl1,type:mv.type,note:$('mvNote').value.trim(),
+    lat:f.lat,lng:f.lng,acc:f.acc,deviceTime:new Date().toISOString(),token:session.token,username:session.username,name:session.name};
+  if(mv.type==='receive') rec.lines=L.map(l=>({dispatchId:mv.deliv.lines.find(x=>x.p===l.p).id,p:l.p,qty:l.b}));
+  else rec.lines=L.map(l=>({p:l.p,b:l.b}));
+  $('mvSend').disabled=true; busy(true,t('sending'),t('sendingSub'),nf(tot)+' '+t('boxes'));
   let res=null;
   if(navigator.onLine){ try{ res=await api({...rec,action:rec._action},15000); }catch(e){} }
   busy(false);
@@ -1028,7 +1059,7 @@ function renderMine(){
   const [y,m,d]=today.split('-').map(Number), lmEnd=new Date(Date.UTC(y,m-1,0)).getUTCDate();
   const lmStart=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,10), lmCut=lmStart.slice(0,8)+String(Math.min(d,lmEnd)).padStart(2,'0');
   const lastR=live.filter(r=>{const k=dkey(r.t);return k>=lmStart&&k<=lmCut});
-  const sum=a=>a.reduce((s,r)=>s+r.b,0);
+  const sum=a=>a.reduce((s,r)=>s+r.b,0), visits=a=>new Set(a.filter(r=>r.b>0).map(r=>r.visit||r.id)).size;
   const mB=sum(monthR), lB=sum(lastR);
   let delta=t('noLast');
   if(lB){const p=Math.round((mB-lB)/lB*100);delta=t('vsLast',{a:(p>0?'▲ ':p<0?'▼ ':'■ ')+Math.abs(p)+'%'})}
@@ -1047,36 +1078,43 @@ function renderMine(){
   const list = mine.rows.filter(r=>dkey(r.t)>=showFrom).sort((a,b)=>b.t-a.t);
   const queued = S.get('sh_queue',[]).filter(q=>q.username===session.username && !q._action);
   let html='', cur='';
+  const groups=[], gm=new Map();
+  list.forEach(r=>{ const k=r.visit||r.id; let g=gm.get(k); if(!g){ g={t:r.t,lines:[]}; gm.set(k,g); groups.push(g); } g.lines.push(r); });
+  groups.forEach(g=>g.lines.sort((a,b)=>PRODS.indexOf(a.p)-PRODS.indexOf(b.p)));
   if(queued.length){ html+=`<div class="dayh"><span>⏳ ${esc(t('stQueued'))}</span></div>`;
     queued.forEach(q=>{ html+=`<div class="ent"><div class="tm">${hm(Date.parse(q.deviceTime))}</div><div class="bx"><b>${nf(q.boxes)}</b> ${esc(t('boxes'))}<div class="st"><span class="pill p-q">${esc(t('stQueued'))}</span></div></div></div>`; }); }
-  list.forEach(r=>{
-    const k=dkey(r.t);
+  groups.forEach(g=>{
+    const k=dkey(g.t);
     if(k!==cur){ cur=k; const tot=sum(list.filter(x=>dkey(x.t)===k&&!x.v));
       html+=`<div class="dayh"><span>${esc(k===today?t('today')+' · '+dayLabel(k):dayLabel(k))}</span><span>${nf(tot)} ${esc(t('boxes'))}</span></div>`; }
-    const cs=(corrBy[r.id]||[]).sort((a,b)=>(a.requestedAt||0)-(b.requestedAt||0)), last=cs[cs.length-1];
-    const pend=cs.find(c=>c.status==='Pending');
-    let st='';
-    if(r.v) st+=`<span class="pill p-void">${esc(t('stVoid'))}</span>`;
-    if(r.am) st+=`<span class="pill p-am">${esc(t('stAm'))}</span>${esc(t('amFrom',{o:nf(r.ob),n:nf(r.b)}))}`;
-    if(pend) st+=`<span class="pill p-pend">✏️ ${esc(t('stPend'))}</span>${esc(pend.type==='void'?t('pendVoid'):t('pendAmend',{n:nf(pend.newBoxes)}))}`;
-    else if(last && last.status==='Rejected') st+=`<span class="pill p-rej">${esc(t('stRej'))}</span>${esc(t('rejBy',{r:last.reviewNote}))}`;
-    const canReport = !r.v && !pend && k>=mine.earliestReport;
-    const btn = pend && pend.requestedBy===session.username ? `<button class="rbtn" data-cancel="${esc(pend.id)}">${esc(t('cancelReq'))}</button>`
-              : canReport ? `<button class="rbtn" data-rep="${esc(r.id)}">⚠️ ${esc(t('report'))}</button>` : '';
-    html+=`<div class="ent${r.v?' void':''}"><div class="tm">${hm(r.t)}</div><div class="bx"><b>${nf(r.b)}</b> ${esc(t('boxes'))}${st?`<div class="st">${st}</div>`:''}</div>${btn}</div>`;
+    const one=g.lines.length===1;
+    const lineHtml=g.lines.map(r=>{
+      const cs=(corrBy[r.id]||[]).sort((a,b)=>(a.requestedAt||0)-(b.requestedAt||0)), last=cs[cs.length-1];
+      const pend=cs.find(c=>c.status==='Pending');
+      let st='';
+      if(r.v) st+=`<span class="pill p-void">${esc(t('stVoid'))}</span>`;
+      if(r.am) st+=`<span class="pill p-am">${esc(t('stAm'))}</span>${esc(t('amFrom',{o:nf(r.ob),n:nf(r.b)}))}`;
+      if(pend) st+=`<span class="pill p-pend">✏️ ${esc(t('stPend'))}</span>${esc(pend.type==='void'?t('pendVoid'):t('pendAmend',{n:nf(pend.newBoxes)}))}`;
+      else if(last && last.status==='Rejected') st+=`<span class="pill p-rej">${esc(t('stRej'))}</span>${esc(t('rejBy',{r:last.reviewNote}))}`;
+      const canReport = !r.v && !pend && k>=mine.earliestReport;
+      const btn = pend && pend.requestedBy===session.username ? `<button class="rbtn" data-cancel="${esc(pend.id)}">${esc(t('cancelReq'))}</button>`
+                : canReport ? `<button class="rbtn" data-rep="${esc(r.id)}">⚠️ ${esc(t('report'))}</button>` : '<span></span>';
+      return `<div class="ln${r.b===0&&!r.am?' zero':''}${r.v?' void':''}"><div><span class="p${r.p==='PINK'?' pk':''}">${r.p==='PINK'?'Pink':'SH'}</span> <b>${nf(r.b)}</b> ${esc(t('boxes'))}${st?`<div class="st">${st}</div>`:''}</div><span></span>${btn}</div>`;
+    }).join('');
+    html+=`<div class="ent"><div class="tm">${hm(g.t)}</div><div class="bx" style="flex:1"><div class="lines">${lineHtml}</div></div></div>`;
   });
   if(!list.length && !queued.length) html+=`<p class="sub" style="padding:10px 0">${esc(t('noEntries'))}</p>`;
   const pendN = (mine.corrections||[]).filter(c=>c.status==='Pending').length;
   $('mineBadge').textContent=pendN; $('mineBadge').classList.toggle('hidden',!pendN);
   $('mineBody').innerHTML=`
     <div class="tiles" style="margin-top:8px">
-      <div class="tile"><div class="l">${esc(t('today'))}</div><div class="v">${nf(sum(todayR))}</div><div class="u">${esc(t('boxes'))}</div><div class="d">${esc(t('dropsN',{n:todayR.length}))}</div></div>
-      <div class="tile"><div class="l">${esc(t('thisMonth'))}</div><div class="v">${nf(mB)}</div><div class="u">${esc(t('boxes'))}</div><div class="d">${esc(t('dropsN',{n:monthR.length}))}</div></div>
+      <div class="tile"><div class="l">${esc(t('today'))}</div><div class="v">${nf(sum(todayR))}</div><div class="u">${esc(t('boxes'))}</div><div class="d">${esc(t('dropsN',{n:visits(todayR)}))}</div></div>
+      <div class="tile"><div class="l">${esc(t('thisMonth'))}</div><div class="v">${nf(mB)}</div><div class="u">${esc(t('boxes'))}</div><div class="d">${esc(t('dropsN',{n:visits(monthR)}))}</div></div>
     </div>
     <div class="card" style="padding:12px 14px"><div class="d" style="font-size:13px;color:var(--muted);text-align:center">${esc(delta)}</div></div>
     <div class="card"><p class="ctitle">${esc(t('dailyT'))}</p><p class="csub">${esc(t('dailyS'))}</p>${svg}
       <div class="stats" style="margin-top:12px"><div><b>${active}</b><span>${esc(t('activeDays'))}</span></div>
-      <div><b>${monthR.length?nf(mB/monthR.length):'–'}</b><span>${esc(t('avgDrop'))}</span></div>
+      <div><b>${visits(monthR)?nf(mB/visits(monthR)):'–'}</b><span>${esc(t('avgDrop'))}</span></div>
       <div><b>${best?nf(best):'–'}</b><span>${esc(t('bestDay'))}${best?' ('+bestD+')':''}</span></div></div></div>
     <div class="card"><p class="ctitle">${esc(t('entriesT'))}</p><p class="csub">${esc(t('entriesS'))}</p>${html}</div>`;
   $('mUpd').textContent=t('updatedAt',{t:hm(mine.generated)});
@@ -1095,13 +1133,15 @@ function openReport(r){
   document.querySelectorAll('input[name=rk]').forEach(i=>i.checked=false);
   document.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));
   $('repQtyWrap').classList.add('hidden'); $('repSend').disabled=true;
-  $('repEntry').textContent=dayLabel(dkey(r.t))+' · '+hm(r.t)+' · '+nf(r.b)+' '+t('boxes');
+  $('repEntry').textContent=dayLabel(dkey(r.t))+' · '+hm(r.t)+' · '+P[r.p]+' · '+nf(r.b)+' '+t('boxes');
+  $('repQtyHint').textContent=r.visit?t('repQty0'):'';
+  document.querySelectorAll('.opt[data-k=duplicate],.opt[data-k=not_mine]').forEach(o=>o.classList.toggle('hidden',r.b===0));
   $('repModal').style.display='flex';
 }
 function repValid(){
   const k=(document.querySelector('input[name=rk]:checked')||{}).value;
   if(!k) return false;
-  if(k==='amend'){ const n=parseInt($('repQty').value,10); return n>=MIN_BOXES&&n<=MAX_BOXES&&n!==repEntry.b; }
+  if(k==='amend'){ const v=$('repQty').value; if(!/^\d+$/.test(v)) return false; const n=parseInt(v,10); return n>=(repEntry.visit?0:MIN_BOXES)&&n<=MAX_BOXES&&n!==repEntry.b; }
   return true;
 }
 document.querySelectorAll('input[name=rk]').forEach(i=>i.onchange=()=>{
@@ -1109,7 +1149,7 @@ document.querySelectorAll('input[name=rk]').forEach(i=>i.onchange=()=>{
   $('repQtyWrap').classList.toggle('hidden',i.value!=='amend'); if(i.value==='amend') setTimeout(()=>$('repQty').focus(),50);
   $('repSend').disabled=!repValid();
 });
-$('repQty').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,4);$('repSend').disabled=!repValid()});
+$('repQty').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4);$('repSend').disabled=!repValid()});
 $('repClose').onclick=()=>{$('repModal').style.display='none'};
 $('repSend').onclick=async()=>{
   if(!repValid()) return;

@@ -55,19 +55,19 @@
 <script>
 /* ===== Edit this list to add or remove apps — nothing else needs to change ===== */
 const APPS = [
-  { href:'./',             icon:'📦', roles:['Sales'],
+  { href:'./',             icon:'📦', col:'#1A4FA0', roles:['Sales'],
     vi:{ t:'Ứng dụng bán hàng', d:'Cho nhân viên bán hàng: ghi nhận giao hàng, kho DL1, kiểm kê, doanh số của tôi.' },
     en:{ t:'Sales app',        d:'For sales staff: record drop-offs, DL1 stock, stocktakes, my sales.' } },
-  { href:'hq.html',        icon:'🚚', roles:['HQ','Admin'],
+  { href:'hq.html',        icon:'🚚', col:'#0F6E56', roles:['HQ','Admin'],
     vi:{ t:'Xuất hàng (HQ)',   d:'Phòng kinh doanh HQ nhập phiếu xuất hàng tới DL1 và theo dõi trạng thái nhận hàng.' },
     en:{ t:'Dispatches (HQ)',  d:'HQ sales office enters deliveries to DL1s and tracks whether they were received.' } },
-  { href:'manager.html',   icon:'✅', roles:['Manager','Admin'],
+  { href:'manager.html',   icon:'✅', col:'#C2560C', roles:['Manager','Admin'],
     vi:{ t:'Quản lý bán hàng', d:'Tổng quan kho DL1, xem chi tiết từng DL1 và nhân viên, duyệt kho, chốt tháng, doanh số, sửa lượt giao.' },
     en:{ t:'Sales manager',    d:'DL1 stock overview, drill into each DL1 and employee, stock approvals, month close, sales, drop-off fixes.' } },
-  { href:'dashboard.html', icon:'📊', roles:['Admin'],
+  { href:'dashboard.html', icon:'📊', col:'#F2C230', roles:['Admin'],
     vi:{ t:'Bảng điều khiển',  d:'Báo cáo giao hàng: bản đồ nhiệt, dòng thời gian, bản đồ, sửa đổi & kiểm toán, kiểm tra sao lưu.' },
     en:{ t:'Dashboard',        d:'Drop-off reporting: heat map, timeline, map, amendments & audit, backup verification.' } },
-  { href:'admin.html',     icon:'⚙️', roles:['Admin'],
+  { href:'admin.html',     icon:'⚙️', col:'#F2C230', roles:['Admin'],
     vi:{ t:'Quản trị',         d:'Quản lý người dùng: thêm người, cấp mã PIN mới, khóa tài khoản, phân công DL1.' },
     en:{ t:'Admin',            d:'Manage users: add people, issue new PINs, block accounts, DL1 assignments.' } },
 ];
@@ -80,7 +80,7 @@ const GUIDES = [
 ];
 /* ============================================================================== */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('apps').innerHTML = APPS.map(a => `<a class="card" href="${esc(a.href)}">
+document.getElementById('apps').innerHTML = APPS.map(a => `<a class="card" href="${esc(a.href)}" style="border-left:6px solid ${a.col}">
   <div class="ic">${a.icon}</div>
   <h3><span class="vi">${esc(a.vi.t)}</span><span class="en">${esc(a.en.t)}</span></h3>
   <div class="who">${a.roles.map(r => `<span>${esc(r)}</span>`).join('')}</div>

@@ -44,21 +44,21 @@
     <h2 id="new"><span class="n">2</span><span class="vi">Tạo phiếu xuất mới</span><span class="en">Create a new dispatch</span></h2>
     <ol class="steps">
       <li><b><span class="vi">Chọn DL1</span><span class="en">Choose the DL1</span></b></li>
-      <li><b><span class="vi">Chọn sản phẩm</span><span class="en">Choose the product</span></b><span class="vi">Super Horse Energy Drink hoặc Super Horse Pink. Mỗi sản phẩm một phiếu.</span><span class="en">Super Horse Energy Drink or Super Horse Pink. One dispatch per product.</span></li>
-      <li><b><span class="vi">Nhập số thùng</span><span class="en">Enter the boxes</span></b><span class="vi">1–20.000.</span><span class="en">1–20,000.</span></li>
-      <li><b><span class="vi">Nhập số phiếu xuất / phiếu giao hàng</span><span class="en">Enter the dispatch / delivery note number</span></b><span class="vi">Bắt buộc, không trùng với phiếu khác của cùng sản phẩm — tránh nhập hai lần.</span><span class="en">Required and must not repeat for the same product, which stops double entry.</span></li>
+      <li><b><span class="vi">Nhập số thùng từng sản phẩm</span><span class="en">Enter the boxes per product</span></b><span class="vi">Hai ô: Super Horse Energy Drink và Super Horse Pink — một chuyến xe chở cả hai thì nhập cả hai trên <b>một phiếu</b>. Để trống loại không gửi. Không giới hạn số lượng; trên <b>20.000 thùng</b> một loại, màn hình xác nhận yêu cầu nhập lại số đó để tránh gõ nhầm.</span><span class="en">Two boxes: Super Horse Energy Drink and Super Horse Pink. One truck with both → enter both on <b>one dispatch</b>. Leave a product blank if not sent. No upper limit; above <b>20,000 boxes</b> of one product, the confirm screen asks you to re-enter it to catch typos.</span></li>
+      <li><b><span class="vi">Nhập số phiếu xuất / phiếu giao hàng</span><span class="en">Enter the dispatch / delivery note number</span></b><span class="vi">Bắt buộc. Một số phiếu dùng cho cả hai sản phẩm của chuyến đó; không trùng với phiếu khác — tránh nhập hai lần.</span><span class="en">Required. One note number covers both products of that delivery; it can't repeat on another dispatch, which stops double entry.</span></li>
       <li><b><span class="vi">Ngày dự kiến đến và ghi chú</span><span class="en">Expected arrival and note</span></b><span class="vi">Ghi chú tùy chọn: xe, tài xế…</span><span class="en">Note is optional: truck, driver…</span></li>
       <li><b><span class="vi">Bấm Kiểm tra → Tạo phiếu</span><span class="en">Tap Review → Create dispatch</span></b><span class="vi">Kiểm tra lại DL1 và số thùng trên màn hình xác nhận.</span><span class="en">Double-check the DL1 and boxes on the confirm screen.</span></li>
     </ol>
     <div class="figs">
       <figure class="wide"><img src="guide-img/v4-h-page.jpg" alt="" loading="lazy"><figcaption><span class="vi">Trang HQ: phiếu mới và danh sách</span><span class="en">HQ page: new dispatch and list</span></figcaption></figure>
-      <figure><img src="guide-img/v4-h-confirm.jpg" alt="" loading="lazy"><figcaption><span class="vi">Xác nhận phiếu xuất</span><span class="en">Confirm dispatch</span></figcaption></figure>
+      <figure><img src="guide-img/v4-h-confirm.jpg" alt="" loading="lazy"><figcaption><span class="vi">Xác nhận phiếu xuất — cả hai sản phẩm</span><span class="en">Confirm dispatch: both products</span></figcaption></figure>
+      <figure><img src="guide-img/v41-h-confirm.jpg" alt="" loading="lazy"><figcaption><span class="vi">Trên 20.000 thùng: nhập lại để xác nhận</span><span class="en">Over 20,000 boxes: re-enter to confirm</span></figcaption></figure>
     </div>
   </section>
 
   <section>
     <h2 id="list"><span class="n">3</span><span class="vi">Theo dõi trạng thái</span><span class="en">Following the status</span></h2>
-    <p><span class="vi">Danh sách bên dưới lọc được theo trạng thái, DL1 và số phiếu.</span><span class="en">The list below filters by status, DL1 and note number.</span></p>
+    <p><span class="vi">Mỗi chuyến hàng là một dòng; nếu có hai sản phẩm, cột SP / Gửi / Trạng thái / Thực nhận hiện hai dòng nhỏ. Lọc được theo trạng thái, DL1 và số phiếu.</span><span class="en">Each delivery is one row; with two products, the Product / Sent / Status / Received columns show two small lines. Filter by status, DL1 and note number.</span></p>
     <div class="tbl"><table>
       <tr><th><span class="vi">Trạng thái</span><span class="en">Status</span></th><th><span class="vi">Nghĩa là</span><span class="en">Means</span></th></tr>
       <tr><td><span class="pill p-pend"><span class="vi">Đang về</span><span class="en">On the way</span></span></td><td><span class="vi">Chưa được DL1 xác nhận. Sau 24 giờ hiện ⚠ "quá 24 giờ chưa nhận" — hãy gọi DL1.</span><span class="en">Not yet confirmed by the DL1. After 24 hours a ⚠ "not received after 24 h" appears; call the DL1.</span></td></tr>
@@ -70,15 +70,17 @@
 
   <section>
     <h2 id="cancel"><span class="n">4</span><span class="vi">Hủy phiếu</span><span class="en">Cancelling a dispatch</span></h2>
-    <p><span class="vi">Chỉ hủy được phiếu <b>Đang về</b> (chưa nhận). Bấm <b>Hủy</b> trên dòng đó và ghi lý do (bắt buộc). Nếu nhập sai, hủy rồi tạo phiếu đúng.</span>
-       <span class="en">Only dispatches that are <b>On the way</b> (not yet received) can be cancelled. Tap <b>Cancel</b> on that row and give a reason (required). If you entered something wrong, cancel it and create the correct one.</span></p>
+    <p><span class="vi">Chỉ hủy được phiếu <b>Đang về</b> (chưa nhận). Bấm <b>Hủy</b> trên dòng đó và ghi lý do (bắt buộc) — <b>cả chuyến hàng</b> (cả hai sản phẩm) bị hủy. Nếu nhập sai, hủy rồi tạo phiếu đúng.</span>
+       <span class="en">Only dispatches that are <b>On the way</b> (not yet received) can be cancelled. Tap <b>Cancel</b> on that row and give a reason (required); <b>the whole delivery</b> (both products) is cancelled. If you entered something wrong, cancel it and create the correct one.</span></p>
     <p class="warn"><span class="vi">Phiếu đã nhận không hủy được. Nếu số đã nhận bị sai, nhân viên DL1 sửa bằng kiểm kê — quản lý duyệt chênh lệch.</span><span class="en">A received dispatch can't be cancelled. If the received quantity is wrong, the DL1 staff correct it with a stocktake, and the manager approves the difference.</span></p>
   </section>
 
   <section>
     <h2 id="faq"><span class="vi">Câu hỏi thường gặp</span><span class="en">FAQ</span></h2>
     <details class="q"><summary><span class="vi">Một chuyến xe chở cả hai sản phẩm?</span><span class="en">One truck carries both products?</span></summary><div class="a">
-      <span class="vi">Tạo hai phiếu — một cho Super Horse, một cho Pink. Có thể dùng cùng số phiếu giao hàng.</span><span class="en">Create two dispatches, one for Super Horse and one for Pink. They can share the same delivery note number.</span></div></details>
+      <span class="vi">Nhập cả hai trên <b>một phiếu</b> — hai ô Super Horse và Pink. Nhân viên DL1 nhận cả hai trong một lần.</span><span class="en">Enter both on <b>one dispatch</b>, using the Super Horse and Pink boxes. The DL1 staff receive both in one go.</span></div></details>
+    <details class="q"><summary><span class="vi">Trang HQ màu xanh lá?</span><span class="en">Why is the HQ page green?</span></summary><div class="a">
+      <span class="vi">Mỗi trang có màu riêng để dễ nhận biết: ứng dụng nhân viên xanh dương, HQ xanh lá, quản lý cam, admin vàng. Ô bên cạnh tên cho biết bạn đăng nhập với vai trò gì.</span><span class="en">Each page has its own colour so you can tell them apart: staff app blue, HQ green, manager orange, admin yellow. The chip next to your name shows which role you're logged in as.</span></div></details>
     <details class="q"><summary><span class="vi">Báo "Số phiếu này đã có"?</span><span class="en">"This note number already exists"?</span></summary><div class="a">
       <span class="vi">Phiếu này có thể đã được nhập. Tìm số phiếu trong danh sách trước khi nhập lại.</span><span class="en">It has probably been entered already. Search for the note number in the list before entering it again.</span></div></details>
     <details class="q"><summary><span class="vi">DL1 nói đã nhận hàng nhưng vẫn "Đang về"?</span><span class="en">The DL1 says it arrived but it still shows "On the way"?</span></summary><div class="a">

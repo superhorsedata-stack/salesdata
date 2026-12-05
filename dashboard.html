@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1A4FA0">
-<title>SalesData Dashboard</title>
+<title>Admin · Dashboard · SalesData</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -44,14 +44,15 @@
        font-variant-numeric:tabular-nums}
   button,select,input{font:inherit;color:inherit}
   .hidden{display:none!important}
-  header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+  header{background:#F2C230;color:#3A2C00;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
   .hdr{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
   .hdr img{height:44px;background:#fff;border-radius:10px;padding:2px 4px}
   .hdr .ttl{flex:1;min-width:0}
   .hdr .ttl b{display:block;font-size:18px}
   .hdr .ttl span{font-size:12.5px;opacity:.85}
-  .chip{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
-  .tagline{background:var(--brand-dark);color:var(--gold);text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
+  .chip{border:1px solid rgba(58,44,0,.45);background:transparent;color:#3A2C00;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
+  .rolechip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:1px;background:#3A2C00;color:#F2C230}
+  .tagline{background:#3A2C00;color:#F2C230;text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
   .wrap{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 
   /* filters */
@@ -428,7 +429,7 @@ $('loginBtn').onclick = async () => {
 $('logoutBtn').onclick = () => { session=null; S.del('sd_dash_session'); showLogin(); };
 function showLogin(){ $('vLogin').classList.remove('hidden'); $('vDash').classList.add('hidden'); $('logoutBtn').classList.add('hidden'); $('who').textContent=''; }
 function showDash(){ $('vLogin').classList.add('hidden'); $('vDash').classList.remove('hidden'); $('logoutBtn').classList.remove('hidden');
-  $('who').textContent = (session.name||'') + ' · @' + session.username; }
+  $('who').innerHTML = esc((session.name||'') + ' · @' + session.username) + '<span class="rolechip">Admin</span>'; }
 
 /* ---------- date range ---------- */
 function presetRange(p){
@@ -466,13 +467,27 @@ async function load(){
       if (r.error==='auth' || r.error==='forbidden') { session=null; S.del('sd_dash_session'); showLogin(); $('loginErr').textContent = r.error==='forbidden'?t('errForbidden'):''; return; }
       throw new Error(r.error);
     }
-    data = r; data.rows.sort((a,b) => a.t - b.t);
+    data = r; data.lines = r.rows; data.rows = visitize(r.rows); data.rows.sort((a,b) => a.t - b.t);
     if (!tlDay || tlDay < range.from || tlDay > range.to) tlDay = lastActiveDay() || range.to;
     fillEmpSelect(); render();
   } catch(e) { $('upd').textContent = t('errNet'); }
   finally { if (seq===loadSeq){ $('loading').style.display='none'; $('refreshBtn').disabled=false; } }
 }
 setInterval(() => { if (!document.hidden && data && session) load(); }, 5*60e3);
+/* v4.1: one drop-off visit can hold both products (one line each). The dashboard counts visits:
+   boxes = approved boxes of all its lines; a visit with nothing left on it is not shown. */
+function visitize(rows){
+  const m = new Map(), out = [];
+  rows.forEach(r => {
+    const k = r.visit || r.id; let v = m.get(k);
+    if (!v) { v = Object.assign({}, r, {id:k, lines:[], b:0, ob:0, am:false, pend:'', v:true, sh:0, pink:0}); m.set(k, v); out.push(v); }
+    const eb = r.v ? 0 : r.b;
+    v.lines.push(r); v.b += eb; v.ob += r.ob; v.am = v.am || r.am; v.pend = v.pend || r.pend;
+    if (!r.v) v.v = false;
+    if (r.p === 'PINK') v.pink += eb; else v.sh += eb;
+  });
+  return out.filter(v => v.b > 0 || v.pend || v.lines.some(l => l.v));
+}
 
 /* ---------- derived data ---------- */
 function staffList(){
@@ -753,7 +768,7 @@ function renderRecent(cur, fl){
 
 /* amendments & audit */
 function renderAmend(){
-  const e = $('emp').value, byId = new Map(data.rows.map(r=>[r.id,r]));
+  const e = $('emp').value, byId = new Map(data.lines.map(r=>[r.id,r]));
   const cs = (data.corrections||[]).filter(c => {
     const r = byId.get(c.entryId), k = dkey(r ? r.t : c.entryTime);
     return (c.status==='Pending' || (k >= range.from && k <= range.to)) && (!e || c.owner===e);
@@ -795,9 +810,9 @@ $('verifyBtn').onclick = async () => {
 $('csvBtn').onclick = () => {
   if (!data) return;
   const e = $('emp').value, cur = data.rows.filter(r => inRange(r,range.from,range.to) && (!e || r.u===e)), fl = flagsFor(data.rows.filter(r => !r.v && inRange(r,range.from,range.to)));
-  const head = ['Date','Time (VN)','Username','Employee Name','Boxes (approved)','Boxes (original)','Status','Latitude','Longitude','GPS Accuracy (m)','GPS Status','Sent Later','Checks','Google Maps','Submission ID'];
+  const head = ['Date','Time (VN)','Username','Employee Name','Boxes (approved)','Super Horse','Super Horse Pink','Boxes (original)','Status','Latitude','Longitude','GPS Accuracy (m)','GPS Status','Sent Later','Checks','Google Maps','Submission ID'];
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
-  const lines = [head.join(',')].concat(cur.map(r => [dkey(r.t), hm(r.t), r.u, r.n, r.v?0:r.b, r.ob, r.v?'Voided':r.am?'Amended':r.pend?'Pending correction':'Original', r.lat, r.lng, r.acc, r.g, r.off?'Yes':'No',
+  const lines = [head.join(',')].concat(cur.map(r => [dkey(r.t), hm(r.t), r.u, r.n, r.v?0:r.b, r.v?0:r.sh, r.v?0:r.pink, r.ob, r.v?'Voided':r.am?'Amended':r.pend?'Pending correction':'Original', r.lat, r.lng, r.acc, r.g, r.off?'Yes':'No',
     (fl.get(r.id)||[]).map(f=>T.en[FLAG[f].l]).join('; '), mapsUrl(r), r.id].map(q).join(',')));
   const blob = new Blob(['﻿'+lines.join('\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);

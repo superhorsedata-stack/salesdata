@@ -38,6 +38,14 @@
       <tr><td><b><code>manager</code> <span class="vi">Quản lý bán hàng</span><span class="en">Sales manager</span></b></td><td>manager.html</td><td><span class="vi">Tổng quan kho DL1, duyệt điều chỉnh kho, chốt tháng, doanh số, duyệt sửa lượt giao.</span><span class="en">DL1 stock overview, approve stock adjustments, close months, sales, review drop-off fixes.</span></td></tr>
       <tr><td><b><code>admin</code></b> <span class="vi">(Art, Linh)</span><span class="en">(Art, Linh)</span></td><td><span class="vi">Tất cả + admin.html, dashboard.html</span><span class="en">All + admin.html, dashboard.html</span></td><td><span class="vi">Mọi thứ ở trên, cộng quản lý người dùng & phân công, báo cáo, kiểm toán, kiểm tra sao lưu, mở lại tháng đã chốt.</span><span class="en">Everything above, plus users & assignments, the dashboard, audit, Verify backup, and reopening closed months.</span></td></tr>
     </table></div>
+    <div class="tbl"><table>
+      <tr><th><span class="vi">Màu đầu trang</span><span class="en">Header colour</span></th><th><span class="vi">Trang</span><span class="en">Page</span></th></tr>
+      <tr><td><span class="pill" style="background:#1A4FA0;color:#fff"><span class="vi">Xanh dương</span><span class="en">Blue</span></span></td><td><span class="vi">Ứng dụng nhân viên, trang chủ</span><span class="en">Staff app, home page</span></td></tr>
+      <tr><td><span class="pill" style="background:#0F6E56;color:#fff"><span class="vi">Xanh lá</span><span class="en">Green</span></span></td><td>hq.html</td></tr>
+      <tr><td><span class="pill" style="background:#C2560C;color:#fff"><span class="vi">Cam</span><span class="en">Orange</span></span></td><td>manager.html</td></tr>
+      <tr><td><span class="pill" style="background:#F2C230;color:#3A2C00"><span class="vi">Vàng</span><span class="en">Yellow</span></span></td><td>admin.html, dashboard.html</td></tr>
+    </table></div>
+    <p><span class="vi">Màu theo <b>trang</b>; ô nhỏ bên cạnh tên cho biết bạn đăng nhập với <b>vai trò</b> nào (ví dụ đầu trang cam + ô vàng "Admin" = tài khoản admin đang ở trang quản lý). Tiêu đề tab trình duyệt cũng có tiền tố: <code>HQ ·</code>, <code>QL ·</code>, <code>Admin ·</code>.</span><span class="en">Colour follows the <b>page</b>; the small chip next to your name shows which <b>role</b> you logged in as (e.g. orange header + yellow "Admin" chip = an admin login on the manager page). Browser tab titles have a prefix too: <code>HQ ·</code>, <code>QL ·</code>, <code>Admin ·</code>.</span></p>
     <p class="tip"><span class="vi">Không ai được duyệt mục của chính mình — kể cả admin. Mọi trang mở được từ trang chủ <b>portal.html</b>; mỗi trang có nút ⌂ quay về đó.</span><span class="en">Nobody can approve their own entry, including the admin. Every page opens from the home page <b>portal.html</b>; each page has a ⌂ button back to it.</span></p>
     <div class="figs"><figure class="wide"><img src="guide-img/v4-portal.jpg" alt="" loading="lazy"><figcaption><span class="vi">Trang chủ portal.html</span><span class="en">Home page portal.html</span></figcaption></figure></div>
   </section>
@@ -101,6 +109,7 @@
       <figure class="wide"><img src="guide-img/a3-heat.jpg" alt="" loading="lazy"><figcaption><span class="vi">Bản đồ nhiệt</span><span class="en">Heat map</span></figcaption></figure>
       <figure class="wide"><img src="guide-img/a4-timeline.jpg" alt="" loading="lazy"><figcaption><span class="vi">Dòng thời gian trong ngày</span><span class="en">Daily timeline</span></figcaption></figure>
     </div>
+    <p class="tip"><span class="vi">Từ v4.1, một lượt giao có cả SH và Pink được tính là <b>một lượt</b> (một chấm trên bản đồ); số thùng là tổng hai loại, file CSV có cột riêng cho từng loại.</span><span class="en">From v4.1, a drop-off with both SH and Pink counts as <b>one drop-off</b> (one map dot); boxes are the total, and the CSV has a column per product.</span></p>
     <p class="tip"><span class="vi">Bảng điều khiển báo cáo <b>lượt giao</b>. Tồn kho và doanh số theo DL1 nằm ở manager.html (admin cũng vào được).</span><span class="en">The dashboard reports <b>drop-offs</b>. DL1 stock and team sales are in manager.html (admins can open it too).</span></p>
     <p class="tip"><span class="vi">Mọi số liệu dùng <b>số đã duyệt</b>; mục đã hủy không được tính. Vì vậy tổng trên báo cáo có thể khác tổng cột Boxes trong tab Dropoffs — đó là đúng.</span><span class="en">All figures use the <b>approved</b> numbers, and voided entries are excluded. So dashboard totals can differ from summing the Boxes column in the Dropoffs tab, and that's expected.</span></p>
   </section>
@@ -159,9 +168,9 @@
     <h2 id="sheet"><span class="n">8</span><span class="vi">Các tab trong Google Sheet</span><span class="en">What's in the Google Sheets</span></h2>
     <div class="tbl"><table>
       <tr><th>Sheet</th><th>Tab</th><th><span class="vi">Nội dung</span><span class="en">Contents</span></th></tr>
-      <tr><td rowspan="11"><b><span class="vi">Chính</span><span class="en">Main</span></b></td><td>Dropoffs</td><td><span class="vi">Nhật ký lượt giao gốc (có cột DL1, Product). Không bao giờ sửa.</span><span class="en">Original drop-off log (with DL1, Product). Never edit.</span></td></tr>
+      <tr><td rowspan="11"><b><span class="vi">Chính</span><span class="en">Main</span></b></td><td>Dropoffs</td><td><span class="vi">Nhật ký lượt giao gốc (cột DL1, Product, <b>Visit ID</b>). Từ v4.1 mỗi lượt giao có một dòng cho mỗi sản phẩm, cùng Visit ID (kể cả dòng 0). Không bao giờ sửa.</span><span class="en">Original drop-off log (DL1, Product, <b>Visit ID</b>). From v4.1 each drop-off has one line per product sharing a Visit ID (including 0 lines). Never edit.</span></td></tr>
       <tr><td>Stock</td><td><span class="vi">Sổ nhập/xuất kho, chỉ thêm dòng. Không bao giờ sửa.</span><span class="en">Stock in/out ledger, append-only. Never edit.</span></td></tr>
-      <tr><td>Dispatches</td><td><span class="vi">Phiếu xuất HQ và trạng thái nhận.</span><span class="en">HQ dispatches and receipt status.</span></td></tr>
+      <tr><td>Dispatches</td><td><span class="vi">Phiếu xuất HQ và trạng thái nhận; mỗi sản phẩm một dòng, cùng <b>Delivery ID</b> cho một chuyến hàng.</span><span class="en">HQ dispatches and receipt status; one line per product, sharing a <b>Delivery ID</b> per delivery.</span></td></tr>
       <tr><td>Stocktakes</td><td><span class="vi">Mọi lần kiểm kê: đếm, hệ thống, chênh lệch, ghi chú.</span><span class="en">Every count: counted, system, difference, notes.</span></td></tr>
       <tr><td>MonthClose</td><td><span class="vi">Trạng thái cuối tháng từng DL1, tồn cuối, người chốt, mở lại.</span><span class="en">Month-end status per DL1, closing stock, who closed, reopens.</span></td></tr>
       <tr><td>DL1s</td><td><span class="vi">Danh sách DL1 (bạn quản lý ở đây).</span><span class="en">DL1 list (maintained here).</span></td></tr>
