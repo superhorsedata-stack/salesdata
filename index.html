@@ -285,7 +285,7 @@
     <div id="mineBody"></div>
   </section>
 
-  <div class="foot">SalesData · v4.1</div>
+  <div class="foot">SalesData · v4.2</div>
 </div>
 
 <!-- Welcome / mission screen (once per login) -->
@@ -432,7 +432,7 @@ const T = {
     hello:'Xin chào, {n}!',
     tabStock:'Kho DL1', fromDl1:'Hàng lấy từ DL1', productLabel:'Sản phẩm', rProduct:'Sản phẩm', qtyBoxes:'Số thùng', qtyRecv:'Số thùng thực nhận', expQ:'Phiếu: {n}',
     noDl1:'Bạn chưa được giao DL1 nào. Liên hệ admin nếu bạn phụ trách kho DL1.', curStock:'Tồn kho hiện tại', pendingN:'{n} thùng chờ duyệt',
-    negWarn:'Tồn âm — hãy kiểm kê', expectedT:'Hàng đang về', dispatchLine:'Phiếu {no} · dự kiến {d}', confirmReceive:'Nhận hàng',
+    negWarn:'Tồn âm — hãy kiểm kê', expectedT:'Hàng đang về', dispatchLine:'Sales ID {no} · dự kiến {d}', vehLine:'Xe: {v}', confirmReceive:'Nhận hàng',
     aSale:'Bán tại DL1', aCount:'Kiểm kê', aReturn:'Trả về công ty', aDamaged:'Hàng hỏng / hết hạn', aPromo:'Hàng khuyến mãi',
     recentT:'Nhập xuất gần đây (cả nhóm)', teamT:'Nhóm', lastCount:'Kiểm kê gần nhất: {d} · @{u}', neverCounted:'Chưa kiểm kê lần nào — hãy kiểm kê để ghi số dư đầu kỳ.',
     eomT:'Kiểm kê cuối tháng {m}', eomS:'Bắt buộc, hạn chót {d}. Số liệu tính cho ngày cuối tháng; thời gian và GPS thực tế vẫn được ghi lại.', eomBtn:'Kiểm kê cuối tháng',
@@ -506,7 +506,7 @@ const T = {
     hello:'Hello, {n}!',
     tabStock:'DL1 stock', fromDl1:'From DL1', productLabel:'Product', rProduct:'Product', qtyBoxes:'Boxes', qtyRecv:'Boxes actually received', expQ:'Note: {n}',
     noDl1:'You are not assigned to a DL1. Contact the admin if you look after a DL1 warehouse.', curStock:'Current stock', pendingN:'{n} boxes pending approval',
-    negWarn:'Below zero — please do a stocktake', expectedT:'Deliveries on the way', dispatchLine:'Note {no} · expected {d}', confirmReceive:'Receive',
+    negWarn:'Below zero — please do a stocktake', expectedT:'Deliveries on the way', dispatchLine:'Sales ID {no} · expected {d}', vehLine:'Vehicle: {v}', confirmReceive:'Receive',
     aSale:'Sold at DL1', aCount:'Stocktake', aReturn:'Return to HQ', aDamaged:'Damaged / expired', aPromo:'Free promotion',
     recentT:'Recent movements (whole team)', teamT:'Team', lastCount:'Last stocktake: {d} · @{u}', neverCounted:'Never counted — do a stocktake to record the opening balance.',
     eomT:'Month-end stocktake {m}', eomS:'Required, deadline {d}. Figures count for the last day of the month; the real time and GPS are still recorded.', eomBtn:'Do month-end stocktake',
@@ -856,7 +856,7 @@ function renderStock(){
     return `<div class="tile stile"><div class="l">${esc(P[p])}</div><div class="v${b<0?' neg':''}">${nf(b)}</div><div class="u">${esc(t('boxes'))}</div>${pe?`<div class="pend">${esc(t('pendingN',{n:nf(pe)}))}</div>`:''}${b<0?`<div class="pend" style="color:var(--red)">${esc(t('negWarn'))}</div>`:''}</div>`; }).join('')}</div>`;
   // expected deliveries
   const disp=deliveries(d).filter(g=>!g.lines.some(x=>queuedDisp.has(x.id)));
-  if(disp.length) html+=`<div class="card"><p class="ctitle">🚚 ${esc(t('expectedT'))}</p>${disp.map(g=>`<div class="dispatch"><div class="i">${g.lines.map(x=>`<div><b>${nf(x.boxes)}</b> ${esc(t('boxes'))} · <span${x.p==='PINK'?' style="color:#D6246E"':''}>${esc(P[x.p])}</span></div>`).join('')}<div class="s">${esc(t('dispatchLine',{no:g.noteNo,d:fmtD(g.expected)}))}</div></div><button class="btn" style="margin:0;width:auto;padding:12px 14px" data-recv="${esc(g.group)}">${esc(t('confirmReceive'))}</button></div>`).join('')}</div>`;
+  if(disp.length) html+=`<div class="card"><p class="ctitle">🚚 ${esc(t('expectedT'))}</p>${disp.map(g=>`<div class="dispatch"><div class="i">${g.lines.map(x=>`<div><b>${nf(x.boxes)}</b> ${esc(t('boxes'))} · <span${x.p==='PINK'?' style="color:#D6246E"':''}>${esc(P[x.p])}</span></div>`).join('')}<div class="s">${esc(t('dispatchLine',{no:g.noteNo,d:fmtD(g.expected)}))}</div>${g.vehicle?`<div class="s" style="font-weight:700;color:var(--ink)">🚚 ${esc(t('vehLine',{v:g.vehicle}))}</div>`:''}</div><button class="btn" style="margin:0;width:auto;padding:12px 14px" data-recv="${esc(g.group)}">${esc(t('confirmReceive'))}</button></div>`).join('')}</div>`;
   // actions
   html+=`<div class="card"><div class="acts">
     <button class="act wide" data-mv="dl1sale"><span>🛒</span>${esc(t('aSale'))}</button>
@@ -914,7 +914,7 @@ function closeMini(){ clearInterval(miniTimer); miniTimer=null; }
 /* stock movement + receive (v4.1: both products in one entry) */
 function deliveries(d){   // HQ dispatch lines grouped into one delivery (same Delivery ID)
   const m=new Map();
-  (d.dispatches||[]).forEach(x=>{ const k=x.group||x.id; const g=m.get(k)||{group:k,noteNo:x.noteNo,expected:x.expected,lines:[]}; g.lines.push(x); m.set(k,g); });
+  (d.dispatches||[]).forEach(x=>{ const k=x.group||x.id; const g=m.get(k)||{group:k,noteNo:x.noteNo,expected:x.expected,vehicle:x.vehicle||'',lines:[]}; g.lines.push(x); m.set(k,g); });
   return [...m.values()].map(g=>(g.lines.sort((a,b)=>PRODS.indexOf(a.p)-PRODS.indexOf(b.p)),g));
 }
 function openMove(type,deliv){
@@ -924,7 +924,7 @@ function openMove(type,deliv){
   const titles={receive:'receiveT',dl1sale:'aSale',return_hq:'aReturn',damaged:'aDamaged',promo:'aPromo'};
   const subs={dl1sale:'saleS',return_hq:'returnS',damaged:'damagedS',promo:'promoS'};
   $('mvTitle').textContent=t(titles[type]);
-  $('mvSub').textContent=(deliv?t('dispatchLine',{no:deliv.noteNo,d:fmtD(deliv.expected)}):t(subs[type]))+' · '+d.code+(APPROVE_TYPES.includes(type)?' · '+t('needApproval'):'');
+  $('mvSub').textContent=(deliv?t('dispatchLine',{no:deliv.noteNo,d:fmtD(deliv.expected)})+(deliv.vehicle?' · 🚚 '+deliv.vehicle:''):t(subs[type]))+' · '+d.code+(APPROVE_TYPES.includes(type)?' · '+t('needApproval'):'');
   $('mvQtyLbl').textContent=t(deliv?'qtyRecv':'qtyBoxes');
   PRODS.forEach(p=>{
     const line=deliv?deliv.lines.find(x=>x.p===p):null;

@@ -24,6 +24,9 @@
   .rolechip.r-hq{background:#fff;color:#0F6E56} .rolechip.r-admin{background:#F2C230;color:#3A2C00} .rolechip.r-manager{background:#C2560C;color:#fff}
   .pq{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;margin-top:8px} .pq label{margin:0} .pq.pink label{color:#D6246E} .pq input{text-align:right}
   .tot{display:flex;justify-content:space-between;font-weight:800;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .autoid{background:#E8F4EF;color:#085041;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
+  .hidden{display:none!important}
+  .veh{font-weight:700;white-space:nowrap}
   .big-warn{background:#FFF1DB;color:#8A4B00;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
   .big-warn input{margin-top:6px;text-align:right;font-weight:800}
   td .l2+.l2{margin-top:4px}
@@ -96,7 +99,10 @@
         <div class="pq pink"><label for="fPINK">Super Horse Pink</label><input id="fPINK" class="big fq" inputmode="numeric" maxlength="7" placeholder="0"></div>
         <div class="tot"><span data-i="total"></span><span id="fTot">0</span></div>
         <p class="muted" data-i="boxesHint" style="margin:6px 0 0"></p>
-        <label for="fNo" data-i="noteNo"></label><input id="fNo" placeholder="PX-2026-…" maxlength="60">
+        <label data-i="salesId"></label><div class="autoid" id="fAuto"></div>
+        <label for="fVeh" data-i="vehicle"></label><select id="fVeh"></select>
+        <input id="fVehOther" class="hidden" maxlength="40" data-ph="vehOtherPh" style="margin-top:8px">
+        <p class="muted" id="fVehHint" style="margin:4px 0 0"></p>
         <label for="fDate" data-i="expected"></label><input id="fDate" type="date">
         <label for="fNote" data-i="note"></label><textarea id="fNote" rows="2" maxlength="300"></textarea>
         <div class="err" id="fErr"></div>
@@ -143,20 +149,22 @@ const T = {
   vi:{ title:'Xuất hàng (HQ)', logout:'Thoát', tagline:'Dữ liệu chính xác → Quyết định tốt hơn → Cùng phát triển',
     loginTitle:'Đăng nhập phòng kinh doanh HQ', loginSub:'Dùng tên đăng nhập và mã PIN SalesData (vai trò hq hoặc admin).', username:'Tên đăng nhập', pin:'Mã PIN', loginBtn:'Đăng nhập',
     errLogin:'Sai tên đăng nhập hoặc mã PIN.', errLocked:'Nhập sai quá nhiều lần. Thử lại sau 15 phút.', errForbidden:'Tài khoản này không có quyền nhập phiếu xuất (cần Role = hq).', errNet:'Không kết nối được máy chủ.', errFill:'Nhập tên đăng nhập và mã PIN 4 số.',
-    newT:'Phiếu xuất hàng mới', newS:'Nhập trước mỗi chuyến hàng gửi tới DL1. Nhân viên tại DL1 sẽ xác nhận số thực nhận.', product:'Số thùng gửi', total:'Tổng', boxesHint:'Để trống loại không gửi. Trên 20.000 thùng một loại cần nhập lại để xác nhận.', bigT:'Số lượng lớn — nhập lại số thùng {p} để xác nhận', bigBad:'Số nhập lại không khớp.', boxes:'Số thùng', noteNo:'Số phiếu xuất / phiếu giao hàng', expected:'Ngày dự kiến đến', note:'Ghi chú (xe, tài xế…)',
+    salesId:'Mã phiếu (Sales ID)', autoId:'Tự động khi tạo phiếu — dạng PX-{y}-0001', vehicle:'Xe chở hàng', vehChoose:'— Chọn xe —', vehOther:'Khác / thuê ngoài…', vehOtherPh:'Nhập biển số xe', vehNone:'Chưa có xe trong tab Vehicles — chọn "Khác" hoặc nhờ admin thêm xe.', cVeh:'Xe', err_vehicle:'Xe không có trong danh sách (hoặc đã ngừng). Làm mới trang.', err_vehicle_required:'Chọn xe chở hàng.',
+    newT:'Phiếu xuất hàng mới', newS:'Nhập trước mỗi chuyến hàng gửi tới DL1. Nhân viên tại DL1 sẽ xác nhận số thực nhận.', product:'Số thùng gửi', total:'Tổng', boxesHint:'Để trống loại không gửi. Trên 20.000 thùng một loại cần nhập lại để xác nhận.', bigT:'Số lượng lớn — nhập lại số thùng {p} để xác nhận', bigBad:'Số nhập lại không khớp.', boxes:'Số thùng', noteNo:'Số phiếu xuất / phiếu giao hàng', expected:'Ngày dự kiến đến', note:'Ghi chú (tài xế, số phiếu kế toán…)',
     review:'Kiểm tra', confirmT:'Xác nhận phiếu xuất', create:'Tạo phiếu', back:'Quay lại', refresh:'Làm mới', updated:'Cập nhật {t}',
-    sAll:'Tất cả trạng thái', sExpected:'Đang về', sReceived:'Đã nhận', sDiff:'Nhận lệch số', sCancelled:'Đã hủy', allDl1:'Tất cả DL1', searchPh:'Tìm số phiếu…',
-    cCreated:'Tạo lúc', cDl1:'DL1', cProduct:'SP', cBoxes:'Gửi', cNo:'Số phiếu', cExp:'Dự kiến', cStatus:'Trạng thái', cRecv:'Thực nhận', cBy:'Người nhận', cNote:'Ghi chú',
+    sAll:'Tất cả trạng thái', sExpected:'Đang về', sReceived:'Đã nhận', sDiff:'Nhận lệch số', sCancelled:'Đã hủy', allDl1:'Tất cả DL1', searchPh:'Tìm Sales ID hoặc biển số…',
+    cCreated:'Tạo lúc', cDl1:'DL1', cProduct:'SP', cBoxes:'Gửi', cNo:'Sales ID', cExp:'Dự kiến', cStatus:'Trạng thái', cRecv:'Thực nhận', cBy:'Người nhận', cNote:'Ghi chú',
     st_Expected:'Đang về', st_Received:'Đã nhận', 'st_Received short':'Nhận thiếu', 'st_Received over':'Nhận dư', st_Cancelled:'Đã hủy',
     cancel:'Hủy', cancelT:'Hủy phiếu xuất (cả chuyến hàng)', cancelReason:'Lý do hủy (bắt buộc)', cancelDo:'Hủy phiếu', created:'Đã tạo phiếu {id}', cancelled:'Đã hủy phiếu', none:'Chưa có phiếu nào.',
     late:'quá 24 giờ chưa nhận', err_boxes:'Nhập số thùng (ít nhất một loại lớn hơn 0).', err_dl1:'Chọn DL1.', err_note_no_required:'Cần nhập số phiếu.', err_duplicate_note_no:'Số phiếu này đã có cho sản phẩm này.', err_note_required:'Cần ghi lý do.', err_not_expected:'Phiếu đã được xử lý.' },
   en:{ title:'Dispatches (HQ)', logout:'Log out', tagline:'Accurate data → Better decisions → Growing together',
     loginTitle:'HQ sales office login', loginSub:'Use your SalesData username and PIN (role hq or admin).', username:'Username', pin:'PIN', loginBtn:'Log in',
     errLogin:'Wrong username or PIN.', errLocked:'Too many attempts. Try again in 15 minutes.', errForbidden:'This account cannot enter dispatches (needs Role = hq).', errNet:'Cannot reach the server.', errFill:'Enter username and 4-digit PIN.',
-    newT:'New dispatch', newS:'Enter each delivery to a DL1 before it leaves. The employee at the DL1 confirms what actually arrived.', product:'Boxes sent', total:'Total', boxesHint:'Leave a product blank if not sent. Over 20,000 of one product needs re-entering to confirm.', bigT:'Large quantity — re-enter the {p} boxes to confirm', bigBad:'The re-entered number does not match.', boxes:'Boxes', noteNo:'Dispatch / delivery note number', expected:'Expected arrival', note:'Note (truck, driver…)',
+    salesId:'Sales ID', autoId:'Generated when the dispatch is created, like PX-{y}-0001', vehicle:'Vehicle', vehChoose:'— Choose vehicle —', vehOther:'Other / hired…', vehOtherPh:'Type the plate number', vehNone:'No vehicles in the Vehicles tab yet: choose "Other" or ask the admin to add them.', cVeh:'Vehicle', err_vehicle:'That vehicle is not on the list (or inactive). Refresh the page.', err_vehicle_required:'Choose the vehicle.',
+    newT:'New dispatch', newS:'Enter each delivery to a DL1 before it leaves. The employee at the DL1 confirms what actually arrived.', product:'Boxes sent', total:'Total', boxesHint:'Leave a product blank if not sent. Over 20,000 of one product needs re-entering to confirm.', bigT:'Large quantity — re-enter the {p} boxes to confirm', bigBad:'The re-entered number does not match.', boxes:'Boxes', noteNo:'Dispatch / delivery note number', expected:'Expected arrival', note:'Note (driver, accounting ref…)',
     review:'Review', confirmT:'Confirm dispatch', create:'Create dispatch', back:'Back', refresh:'Refresh', updated:'Updated {t}',
-    sAll:'All statuses', sExpected:'On the way', sReceived:'Received', sDiff:'Received with difference', sCancelled:'Cancelled', allDl1:'All DL1s', searchPh:'Search note number…',
-    cCreated:'Created', cDl1:'DL1', cProduct:'Product', cBoxes:'Sent', cNo:'Note no.', cExp:'Expected', cStatus:'Status', cRecv:'Received', cBy:'Received by', cNote:'Note',
+    sAll:'All statuses', sExpected:'On the way', sReceived:'Received', sDiff:'Received with difference', sCancelled:'Cancelled', allDl1:'All DL1s', searchPh:'Search Sales ID or plate…',
+    cCreated:'Created', cDl1:'DL1', cProduct:'Product', cBoxes:'Sent', cNo:'Sales ID', cExp:'Expected', cStatus:'Status', cRecv:'Received', cBy:'Received by', cNote:'Note',
     st_Expected:'On the way', st_Received:'Received', 'st_Received short':'Received short', 'st_Received over':'Received over', st_Cancelled:'Cancelled',
     cancel:'Cancel', cancelT:'Cancel dispatch (whole delivery)', cancelReason:'Reason (required)', cancelDo:'Cancel dispatch', created:'Dispatch {id} created', cancelled:'Dispatch cancelled', none:'No dispatches yet.',
     late:'not received after 24 h', err_boxes:'Enter boxes (at least one product above 0).', err_dl1:'Choose a DL1.', err_note_no_required:'Note number is required.', err_duplicate_note_no:'This note number already exists for this product.', err_note_required:'A reason is required.', err_not_expected:'Already handled.' }
@@ -216,22 +224,31 @@ function fillDl1(){
   $('fDl1').value = cur;
   $('lDl1').innerHTML = `<option value="">${esc(t('allDl1'))}</option>` + D.dl1s.map(d=>`<option value="${esc(d.code)}">${esc(d.code+' · '+d.name)}</option>`).join('');
   $('lDl1').value = cur2;
+  const v = $('fVeh').value, vs = D.vehicles || [];
+  $('fVeh').innerHTML = `<option value="">${esc(t('vehChoose'))}</option>` + vs.map(x=>`<option value="${esc(x.plate)}">${esc(x.plate+(x.desc?' · '+x.desc:''))}</option>`).join('') + `<option value="__other">${esc(t('vehOther'))}</option>`;
+  $('fVeh').value = [...$('fVeh').options].some(o=>o.value===v) ? v : '';
+  $('fVehHint').textContent = vs.length ? '' : t('vehNone');
+  $('fAuto').textContent = t('autoId',{y:new Date(Date.now()+7*3600e3).getUTCFullYear()});
+  vehUpd();
 }
+function vehUpd(){ $('fVehOther').classList.toggle('hidden', $('fVeh').value!=='__other'); }
+function vehVal(){ const v=$('fVeh').value; return v==='__other' ? ($('fVehOther').value.trim() ? 'Khác: '+$('fVehOther').value.trim() : '') : v; }
 // form (v4.1: both products, one note number; no upper limit, re-enter above 20,000)
 const BIG = 20000, PR = ['SH','PINK'];
 $('fDate').value = dkey(Date.now());
 const qv = id => { const v=$(id).value; return v==='' ? 0 : (/^\d+$/.test(v) ? parseInt(v,10) : NaN); };
 const fLines = () => PR.map(p => ({p, b:qv('f'+p)}));
-function fValid(){ const L=fLines(); return $('fDl1').value && L.every(l=>l.b>=0) && L.some(l=>l.b>0) && $('fNo').value.trim(); }
+function fValid(){ const L=fLines(); return $('fDl1').value && L.every(l=>l.b>=0) && L.some(l=>l.b>0) && vehVal(); }
 function fUpd(){ $('fTot').textContent = nf(fLines().reduce((a,l)=>a+(l.b||0),0)); $('fGo').disabled = !fValid(); }
-['fDl1','fNo'].forEach(id => $(id).addEventListener('input', fUpd));
+['fDl1','fVehOther'].forEach(id => $(id).addEventListener('input', fUpd));
+$('fVeh').addEventListener('change', () => { vehUpd(); fUpd(); if ($('fVeh').value==='__other') $('fVehOther').focus(); });
 $('fDl1').addEventListener('change', fUpd);
 document.querySelectorAll('.fq').forEach(i => i.addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,7); fUpd(); }));
 $('fGo').onclick = () => {
   if (!fValid()) return;
   const d = D.dl1s.find(x=>x.code===$('fDl1').value), L = fLines().filter(l=>l.b>0), u = lang==='vi'?'thùng':'boxes';
   $('okSum').innerHTML = L.map(l=>`<div><b>${nf(l.b)}</b> ${u} · <span${l.p==='PINK'?' style="color:#D6246E"':''}>${esc(P[l.p])}</span></div>`).join('') +
-    `→ <b style="font-size:16px">${esc(d.code+' · '+d.name)}</b><br>${esc(t('noteNo'))}: <b style="font-size:15px">${esc($('fNo').value.trim())}</b><br>${esc(t('expected'))}: ${esc(fd($('fDate').value))}${$('fNote').value.trim()?'<br>'+esc($('fNote').value.trim()):''}` +
+    `→ <b style="font-size:16px">${esc(d.code+' · '+d.name)}</b><br>${esc(t('vehicle'))}: <b style="font-size:15px">🚚 ${esc(vehVal())}</b><br>${esc(t('salesId'))}: <i>${esc(t('autoId',{y:new Date(Date.now()+7*3600e3).getUTCFullYear()}))}</i><br>${esc(t('expected'))}: ${esc(fd($('fDate').value))}${$('fNote').value.trim()?'<br>'+esc($('fNote').value.trim()):''}` +
     L.filter(l=>l.b>BIG).map(l=>`<div class="big-warn">⚠ ${esc(t('bigT',{p:l.p==='PINK'?'Pink':'Super Horse'}))}<input class="bigre" data-p="${l.p}" inputmode="numeric" maxlength="7" placeholder="0"></div>`).join('');
   $('okErr').textContent=''; $('okModal').style.display='flex';
   $('okSum').querySelectorAll('.bigre').forEach(i => i.addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g,'').slice(0,7)));
@@ -242,9 +259,9 @@ $('okYes').onclick = async () => {
   for (const i of $('okSum').querySelectorAll('.bigre')) { if (parseInt(i.value,10) !== L.find(l=>l.p===i.dataset.p).b) { $('okErr').textContent = t('bigBad'); return; } }
   $('okYes').disabled = true;
   try {
-    const r = await api({action:'dispatch_create',token:session.token,dl1:$('fDl1').value,lines:L,noteNo:$('fNo').value.trim(),expected:$('fDate').value,note:$('fNote').value.trim()});
+    const r = await api({action:'dispatch_create',token:session.token,dl1:$('fDl1').value,lines:L,vehicle:$('fVeh').value,vehicleOther:$('fVeh').value==='__other'?$('fVehOther').value.trim():'',expected:$('fDate').value,note:$('fNote').value.trim()});
     if (authFail(r)) return;
-    if (r.ok) { $('okModal').style.display='none'; toast(t('created',{id:r.id})); $('fSH').value=''; $('fPINK').value=''; $('fNo').value=''; $('fNote').value=''; fUpd(); await load(); }
+    if (r.ok) { $('okModal').style.display='none'; toast(t('created',{id:r.id})); $('fSH').value=''; $('fPINK').value=''; $('fNote').value=''; $('fVehOther').value=''; fUpd(); await load(); }
     else $('okErr').textContent = errT(r.error);
   } catch(e) { $('okErr').textContent = t('errNet'); }
   $('okYes').disabled = false;
@@ -257,14 +274,14 @@ function groups(list){ const m=new Map(); list.forEach(x=>{ const k=x.group||x.i
 function render(){
   const st=$('lStatus').value, dl=$('lDl1').value, q=$('lSearch').value.trim().toLowerCase(), names=new Map(D.dl1s.map(d=>[d.code,d.name]));
   const okLine = x => !st || (st==='diff' ? (x.status==='Received short'||x.status==='Received over') : st==='Received' ? x.status.startsWith('Received') : x.status===st);
-  const rows = groups(D.dispatches).filter(g => (!dl||g.f.dl1===dl) && (!q||g.f.noteNo.toLowerCase().includes(q)||g.id.toLowerCase().includes(q)) && g.lines.some(okLine));
+  const rows = groups(D.dispatches).filter(g => (!dl||g.f.dl1===dl) && (!q||g.f.noteNo.toLowerCase().includes(q)||g.id.toLowerCase().includes(q)||(g.f.vehicle||'').toLowerCase().includes(q)) && g.lines.some(okLine));
   const cls = {Expected:'p-exp',Received:'p-ok','Received short':'p-short','Received over':'p-short',Cancelled:'p-can'};
   const L2 = (g, fn) => g.lines.map(x=>`<div class="l2">${fn(x)}</div>`).join('');
   $('lUpd').textContent = rows.length + ' · ' + t('updated',{t:new Date(D.generated+VN).toISOString().slice(11,16)});
-  $('list').innerHTML = rows.length ? `<table><thead><tr><th>${esc(t('cCreated'))}</th><th>${esc(t('cDl1'))}</th><th>${esc(t('cProduct'))}</th><th class="num">${esc(t('cBoxes'))}</th><th>${esc(t('cNo'))}</th><th>${esc(t('cExp'))}</th><th>${esc(t('cStatus'))}</th><th class="num">${esc(t('cRecv'))}</th><th>${esc(t('cBy'))}</th><th>${esc(t('cNote'))}</th><th></th></tr></thead><tbody>${
+  $('list').innerHTML = rows.length ? `<table><thead><tr><th>${esc(t('cCreated'))}</th><th>${esc(t('cDl1'))}</th><th>${esc(t('cProduct'))}</th><th class="num">${esc(t('cBoxes'))}</th><th>${esc(t('cNo'))}</th><th>${esc(t('cVeh'))}</th><th>${esc(t('cExp'))}</th><th>${esc(t('cStatus'))}</th><th class="num">${esc(t('cRecv'))}</th><th>${esc(t('cBy'))}</th><th>${esc(t('cNote'))}</th><th></th></tr></thead><tbody>${
     rows.map(g => { const x=g.f, exp=g.lines.every(l=>l.status==='Expected'), late = exp && Date.now()-x.createdAt > 24*3600e3;
       return `<tr><td>${esc(dt(x.createdAt))}<div class="muted">@${esc(x.createdBy)}</div></td><td><b>${esc(x.dl1)}</b><div class="muted">${esc(names.get(x.dl1)||'')}</div></td>
-      <td>${L2(g,l=>l.p==='PINK'?'<span style="color:#D6246E">Pink</span>':'SH')}</td><td class="num">${L2(g,l=>'<b>'+nf(l.boxes)+'</b>')}</td><td>${esc(x.noteNo)}</td><td>${esc(fd(x.expected))}</td>
+      <td>${L2(g,l=>l.p==='PINK'?'<span style="color:#D6246E">Pink</span>':'SH')}</td><td class="num">${L2(g,l=>'<b>'+nf(l.boxes)+'</b>')}</td><td><b>${esc(x.noteNo)}</b></td><td class="veh">${x.vehicle?'🚚 '+esc(x.vehicle):'<span class="muted">—</span>'}</td><td>${esc(fd(x.expected))}</td>
       <td>${L2(g,l=>`<span class="pill ${cls[l.status]||'p-can'}">${esc(t('st_'+l.status))}</span>`)}${late?`<div class="muted" style="color:var(--warn)">⚠ ${esc(t('late'))}</div>`:''}</td>
       <td class="num">${L2(g,l=>(l.receivedQty!=null?`<b>${nf(l.receivedQty)}</b>`:'&nbsp;')+(l.receivedQty!=null&&l.receivedQty!==l.boxes?` <span class="muted" style="color:var(--warn)">${l.receivedQty-l.boxes>0?'+':''}${nf(l.receivedQty-l.boxes)}</span>`:''))}</td>
       <td>${x.receivedBy?'@'+esc(x.receivedBy)+'<div class="muted">'+esc(dt(x.receivedAt))+'</div>':''}</td>
@@ -273,7 +290,7 @@ function render(){
     : `<p class="sub" style="padding:20px;text-align:center">${esc(t('none'))}</p>`;
   $('list').querySelectorAll('[data-cx]').forEach(b => b.onclick = () => openCancel(groups(D.dispatches).find(g=>g.id===b.dataset.cx)));
 }
-function openCancel(g){ cx = g.f; $('cxSum').innerHTML = g.lines.map(l=>`<div><b>${nf(l.boxes)}</b> · ${esc(P[l.p])}</div>`).join('')+`→ <b style="font-size:15px">${esc(g.f.dl1)}</b><br>${esc(g.f.noteNo)}`; $('cxReason').value=''; $('cxErr').textContent=''; $('cxModal').style.display='flex'; }
+function openCancel(g){ cx = g.f; $('cxSum').innerHTML = g.lines.map(l=>`<div><b>${nf(l.boxes)}</b> · ${esc(P[l.p])}</div>`).join('')+`→ <b style="font-size:15px">${esc(g.f.dl1)}</b><br>${esc(g.f.noteNo)}${g.f.vehicle?' · 🚚 '+esc(g.f.vehicle):''}`; $('cxReason').value=''; $('cxErr').textContent=''; $('cxModal').style.display='flex'; }
 $('cxNo').onclick = () => $('cxModal').style.display='none';
 $('cxYes').onclick = async () => {
   const reason = $('cxReason').value.trim(); if (!reason) { $('cxErr').textContent = t('err_note_required'); return; }
